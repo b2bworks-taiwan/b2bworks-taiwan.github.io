@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://b2bworks-taiwan.github.io/sitemap.xml

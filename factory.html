@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>螺絲扣件工廠入口｜有海外詢價適合貴廠 — 賦展 B2BWorks</title>
+<meta name="description" content="賦展 B2BWorks 把海外買家的螺絲扣件詢價，依產品比對給高雄的工廠。工廠按「我要這張單」認領工廠頁，我們協助擬英文回覆。試營運期間免費。">
+<link rel="canonical" href="https://b2bworks-taiwan.github.io/factory.html">
+<link rel="alternate" hreflang="en" href="https://b2bworks-taiwan.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1512;--panel:#222f27;--line:#4e5e55;--text:#f5efe4;--mute:#aab5a8;--zinc:#ddd6c8;--hi:#d4b87e;--hi-ink:#1a2018;--serif:"Noto Serif TC",Georgia,serif;--sans:"Instrument Sans","Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 700px at 30% 0%,#1a3528 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:var(--hi)}
+.thread{height:4px;background:linear-gradient(90deg,#7a5c1e,#d4b87e,#7a5c1e)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-weight:700}
+.brand small{font-family:var(--sans);display:block;font-weight:500;color:var(--mute);font-size:12px}
+header a{color:var(--mute);text-decoration:none;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:clamp(20px,3vw,44px);padding:clamp(20px,3.5vw,44px) clamp(16px,4vw,48px);max-width:1240px;margin:0 auto}
+.kicker{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--hi);border:1px solid #7a5c1e;background:rgba(212,184,126,.1);padding:5px 14px;border-radius:999px}
+h1{font-family:var(--serif);font-size:clamp(32px,4.8vw,58px);line-height:1.12;font-weight:700;margin:16px 0 14px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--hi)}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--zinc);margin:0 0 20px;max-width:34em}
+#rfqbox{border:1px dashed var(--hi);border-radius:10px;padding:14px;margin:0 0 20px;display:none}
+#rfqbox b{color:var(--hi)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.steps li::before{content:counter(s);grid-row:span 2;font-family:var(--serif);font-weight:700;font-size:28px;color:var(--hi)}
+.steps b{font-weight:700}
+.steps span{color:var(--zinc);font-size:15px}
+.linebox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,24px);align-self:start}
+.linebox h2{font-family:var(--serif);margin:0 0 4px;font-size:22px;font-weight:900}
+.linebox p.sub{margin:0 0 12px;color:var(--mute);font-size:14px}
+label{display:block;font-size:13px;font-weight:700;color:var(--zinc);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:15px;color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.send:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ask{margin:0 0 4px;padding-left:22px;color:var(--zinc);font-size:16px;line-height:2}
+.send{display:block;text-align:center;text-decoration:none}
+.send[aria-disabled=true]{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:500}
+.send{background:#f5eedd;width:100%;margin-top:16px;font:inherit;font-weight:700;font-size:17px;color:var(--hi-ink);border:0;border-radius:8px;padding:13px;cursor:pointer}
+.fine{font-size:12px;color:var(--mute);margin:10px 0 0}
+#msg{margin-top:12px;font-size:14px;padding:10px;border-radius:8px;display:none}
+#msg.ok{display:block;background:#12301c;color:#b9f5c8}
+#msg.err{display:block;background:#3a1a1a;color:#ffc9c9}
+footer{border-top:1px solid var(--line);padding:16px clamp(16px,4vw,48px);color:var(--mute);font-size:13px}
+@media (max-width:860px){main{grid-template-columns:1fr}body{padding-bottom:84px}.linebox .send{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.5)}.linebox .send[aria-disabled=true]{background:var(--panel)}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="thread" aria-hidden="true"></div>
+<header>
+  <div class="brand">賦展 B2BWorks｜螺絲扣件<small>高雄・海外詢價媒合</small></div>
+  <a href="./" lang="en">English (buyers)</a>
+</header>
+
+<main>
+  <section>
+    <span class="kicker">試營運・工廠免費</span>
+    <h1>有海外詢價適合貴廠，<em>要不要接</em>由你決定。</h1>
+    <p class="lead">海外買家在英文頁送出詢價後，我們依產品比對 3 到 5 家高雄的螺絲扣件工廠，一家一家通知。你加 LINE 說「我要這張單」，我們把內容給你，並先擬好英文回覆，你確認後再寄出。</p>
+
+    <div id="rfqbox">詢價編號 <b id="rfqid"></b>：這張單是依貴廠登記的產品比對出來的，認領後會收到完整內容。</div>
+
+    <ol class="steps">
+      <li><b>加 LINE</b><span>回答三個問題，確認你是工廠的人。不用填表、不用統編。</span></li>
+      <li><b>收到詢價內容</b><span>產品、規格、數量、出貨國家。不適合可以直接放掉，不用說明。</span></li>
+      <li><b>確認英文回覆</b><span>我們擬稿，你改報價和交期，確認後才送出。之後由你和買家直接往來。</span></li>
+    </ol>
+  </section>
+
+  <aside class="linebox">
+    <h2>加 LINE，就算認領</h2>
+    <p class="sub">不用填表。加好友後機器人會問三件事，確認是工廠本人就由專人接手。</p>
+    <ol class="ask"><li>工廠名稱</li><li>主要產品</li><li>怎麼稱呼你</li></ol>
+    <a class="send" id="linebtn" aria-disabled="true">LINE 官方帳號準備中</a>
+    <p class="fine">想先看有哪些單：<a href="tracker.html">每日商機追蹤</a>。工廠認證之後再接到 <a href="https://b2bworks.ai">b2bworks.ai</a>，現在不用統編。</p>
+  </aside>
+</main>
+
+<footer>賦展 B2BWorks 由賦產科技股份有限公司經營。完整平台：<a href="https://b2bworks.ai">b2bworks.ai</a></footer>
+
+<script>
+const LINE_ID = ""; // LINE 官方帳號 ID（例：@abc1234），開好後填這裡
+const rfq = (new URLSearchParams(location.search).get('rfq') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 24);
+if (rfq) { document.getElementById('rfqid').textContent = rfq; document.getElementById('rfqbox').style.display = 'block'; }
+if (LINE_ID) {
+  const b = document.getElementById('linebtn');
+  b.textContent = rfq ? '加 LINE，我要這張單' : '加 LINE';
+  b.removeAttribute('aria-disabled');
+  b.href = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(rfq ? '我要這張單 ' + rfq : '我是螺絲扣件工廠');
+}
+</script>
+</body>
+</html>
