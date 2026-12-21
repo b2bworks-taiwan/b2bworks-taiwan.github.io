@@ -1,0 +1,8 @@
+:root{--ink:#10202b;--zinc:#e9c62f;--shell:#eef2f4;--steel:#8fa3b0;--red:#d6401f;--line:#06a94a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+h1,h2,p{margin:0}.en,.num{font-family:Inter,"Noto Sans TC",sans-serif}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+h1,.b h2{word-break:keep-all;overflow-wrap:anywhere}
