@@ -6,4 +6,5 @@
 - [首頁：正在採購的國家（中文，給工廠）](https://b2bworks-taiwan.github.io/)
 - [單庫：每張單的截止日、已確認與還不知道的事](https://b2bworks-taiwan.github.io/tracker.html)
 - [For overseas buyers (English)](https://b2bworks-taiwan.github.io/en.html)
+- [每日影片：YouTube 螺絲雷達](https://www.youtube.com/@boltradartw)
 - [主平台](https://b2bworks.ai)
