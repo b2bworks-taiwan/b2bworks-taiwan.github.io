@@ -1,519 +1,67 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>螺絲扣件海外商機追蹤｜每天更新 — 賦展 B2BWorks</title>
-<meta name="description" content="每天整理距離截止還有兩週以上的海外螺絲扣件採購，寫明已確認和還不知道的事。可以看每一天，也可以看累積。加 LINE 就能認領。">
-<link rel="canonical" href="https://b2bworks-taiwan.github.io/tracker.html">
-<meta property="og:title" content="螺絲扣件海外商機追蹤｜賦展 B2BWorks">
-<meta property="og:description" content="每天一張以上、還有兩週以上的海外扣件採購。看每天，也看累積。">
-<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>扣件商機單庫｜每天更新｜賦展 B2BWorks</title>
+<meta name="claude:search" content="螺絲扣件海外採購的單庫。左邊選一張單，右邊看剩幾天、已確認和還不知道的事，按一下用 LINE 認領，也能刊登需求。深綠底金色字，最上面是完整大綱。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="海外螺絲、螺帽、扣件採購單庫，每天找、每天更新，過期自動下架。每張單寫清楚已確認和還不知道的事。">
+<link rel="canonical" href="https://b2bworks-taiwan.github.io/tracker.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;700;900&family=Inter:wght@500;700;900&display=swap"><link rel="stylesheet" href="base.css">
 <style>
-:root{--bg:#0f1512;--panel:#222f27;--panel2:#1a2620;--line:#4e5e55;--text:#f5efe4;--mute:#aab5a8;--soft:#ddd6c8;--gold:#d4b87e;--gold-d:#7a5c1e;--ink:#1a2018;--ok:#9ad4b0;--warn:#e9b872;--serif:"Noto Serif TC",Georgia,serif;--sans:"Instrument Sans","Noto Sans TC",system-ui,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:radial-gradient(1200px 700px at 25% 0%,#1a3528 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;display:flex;flex-direction:column;min-height:100vh}
-a{color:var(--gold)}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-
-/* 最上方：終點（左 1/3）＋日期課綱（右 2/3） */
-.top{display:grid;grid-template-columns:1fr 2fr;background:var(--panel);border-bottom:1px solid var(--line)}
-.goal{padding:10px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px}
-.goal .brand{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold)}
-.goal .brand a{color:inherit;text-decoration:none}
-.goal p{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.3}
-.goal .nums{display:flex;gap:14px;font-size:12px;color:var(--mute)}
-.goal .nums b{color:var(--text);font-size:15px;margin-right:3px}
-.rail{position:relative;padding:10px 18px 8px;display:flex;gap:14px;overflow-x:auto;align-items:flex-start}
-.rail::before{content:"";position:absolute;left:18px;right:18px;top:27px;height:3px;background:linear-gradient(90deg,var(--gold-d),var(--gold) 60%,transparent)}
-.day{position:relative;min-width:150px;max-width:230px;flex:0 0 auto}
-.day .tile{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:2px solid var(--gold-d);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;color:var(--soft)}
-.day.on .tile{background:var(--gold);color:var(--ink);border-color:var(--gold);box-shadow:0 0 18px rgba(212,184,126,.55)}
-.day ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
-.day li button{width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--line);padding:2px 8px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.day li button.on{color:var(--ink);background:#f5eedd;border-left-color:var(--gold);border-radius:0 6px 6px 0;font-weight:700}
-.day li button:hover{color:var(--text)}
-.day li button.on:hover{color:var(--ink)}
-.allbtn{align-self:center;margin-left:auto;flex:0 0 auto;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--soft)}
-.allbtn.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
-
-/* 中間：投影片＋重點儀表板 */
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;padding:16px clamp(14px,3vw,36px)}
-.slide{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,40px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-.slide::after{content:attr(data-no);position:absolute;right:-10px;bottom:-46px;font-family:var(--serif);font-weight:900;font-size:220px;line-height:1;color:rgba(212,184,126,.07);pointer-events:none}
-.tag{align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:4px 14px;border:1px solid var(--gold-d);color:var(--gold);background:rgba(212,184,126,.1)}
-.tag.checking{border-color:#8a6a2a;color:var(--warn)}
-.slide h1{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,48px);line-height:1.2;margin:14px 0 6px;text-wrap:balance}
-.slide .en{color:var(--mute);font-size:15px;margin:0 0 18px}
-.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 34px;margin:0}
-.facts dt{font-size:12px;color:var(--mute)}
-.facts dd{margin:0;font-weight:600;font-size:16px}
-.fit{margin:20px 0 0;padding-top:14px;border-top:1px dashed var(--line);color:var(--soft);max-width:44em}
-.fit b{color:var(--gold)}
-.navs{position:absolute;right:16px;top:14px;display:flex;gap:6px}
-.navs button{width:34px;height:34px;border-radius:50%;background:none;border:1px solid var(--line);color:var(--soft)}
-.side{display:flex;flex-direction:column;gap:12px;min-height:0}
-.count{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;align-items:baseline;gap:10px}
-.count b{font-family:var(--serif);font-size:54px;line-height:1;color:var(--gold)}
-.count span{color:var(--soft);font-size:14px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px;flex:1;min-height:0;overflow:auto}
-.box h2{font-size:13px;margin:0 0 4px;font-weight:700}
-.box h2.ok{color:var(--ok)}
-.box h2.no{color:var(--warn);margin-top:10px}
-.box ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
-.cta{display:block;text-align:center;text-decoration:none;background:#f5eedd;color:var(--ink);font-weight:700;font-size:17px;border-radius:10px;padding:13px;border:0;width:100%}
-.cta[aria-disabled=true]{background:none;border:1px dashed var(--line);color:var(--mute);font-weight:500;font-size:14px;cursor:default}
-.srcl{font-size:12px;color:var(--mute);text-align:center}
-
-/* 累積表 */
-.table{grid-column:1/-1;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px 16px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel2)}
-td{padding:9px 8px;border-bottom:1px solid rgba(78,94,85,.5);color:var(--soft)}
-tbody tr{cursor:pointer}
-tbody tr:hover td{color:var(--text);background:rgba(255,255,255,.04)}
-td.d{font-weight:700;color:var(--gold);white-space:nowrap}
-
-/* 靜態資料：有 JavaScript 時收起來，沒有時直接當清單看 */
-#src{padding:16px clamp(14px,3vw,36px);max-width:60em}
-#src h1,#src h2{font-family:var(--serif)}
-.js #src{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-main:empty{display:none}
-.made{position:absolute;left:clamp(18px,3vw,40px);bottom:14px;font-size:12px;color:var(--mute)}
-.made a{color:var(--gold)}
-
-
-/* ===== 手機專屬版（同一個網址，自動切換）===== */
-#m{display:none}
-.mob .top,.mob main,.mob .rows{display:none}
-.mob #m{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-.mob body{min-height:0}
-.mh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
-.mh .b{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mh button{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--soft);white-space:nowrap}
-.mh button.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
-.mchips{display:flex;gap:8px;padding:10px 14px 4px;overflow-x:auto;scrollbar-width:none}
-.mchips button{flex:0 0 auto;background:var(--bg);border:2px solid var(--gold-d);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:var(--soft)}
-.mchips button.on{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 0 16px rgba(212,184,126,.5)}
-.mdeck{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 6vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.mdeck::-webkit-scrollbar,.mchips::-webkit-scrollbar{display:none}
-.mcard{position:relative;flex:0 0 88vw;scroll-snap-align:center;background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.mcard h1{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.25;margin:0}
-.mcard .en{margin:0;color:var(--mute);font-size:13px}
-.mcount{position:relative;display:flex;align-items:baseline;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
-.mcount b{font-family:var(--serif);font-size:56px;line-height:1;color:var(--gold)}
-.mcount span{font-size:14px;color:var(--soft)}
-.mfacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-.mfacts dt{font-size:11px;color:var(--mute)}
-.mfacts dd{margin:0;font-size:15px;font-weight:600}
-.mcard details{border-top:1px dashed var(--line);padding-top:8px}
-.mcard summary{list-style:none;font-size:14px;font-weight:700;cursor:pointer}
-.mcard summary::-webkit-details-marker{display:none}
-.mcard summary::before{content:"▸ "}
-.mcard details[open] summary::before{content:"▾ "}
-.mcard summary.ok{color:var(--ok)}.mcard summary.no{color:var(--warn)}
-.mcard details ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
-.mcard .mfit{margin:0;font-size:14px;color:var(--soft)}
-.mcard .mfit b{color:var(--gold)}
-.mcard .mfoot{margin-top:auto;padding-top:8px;font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
-.mdots{display:flex;justify-content:center;gap:6px;padding:6px}
-.mdots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .25s}
-.mdots i.on{width:22px;background:var(--gold)}
-.mbar{position:relative;padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
-.mbar .cta{position:relative;font-size:18px;padding:15px}
-.mlist{flex:1;min-height:0;overflow-y:auto;padding:10px 14px;display:none}
-.mob.showall .mlist{display:block}
-.mob.showall .mdeck,.mob.showall .mdots,.mob.showall .mchips{display:none}
-.mrow{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.mrow b{font-family:var(--serif);font-size:24px;color:var(--gold);text-align:center;line-height:1.1}
-.mrow b small{display:block;font-family:var(--sans);font-size:11px;color:var(--mute);font-weight:500}
-.mrow span{font-size:15px;font-weight:600;line-height:1.35}
-.mrow em{display:block;font-style:normal;font-size:12px;color:var(--mute);font-weight:400}
-/* 引導：位置用自己的樣式（CDN 掛掉也能用），動態效果用 Tailwind */
-.gshade{position:fixed;inset:0;background:rgba(5,10,8,.62);z-index:40}
-.gsheet{position:fixed;left:12px;right:12px;z-index:60;background:#f5eedd;color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-.gsheet.up{top:70px}.gsheet.down{bottom:110px}
-.gsheet p{margin:0 0 10px;font-size:17px;font-weight:700;line-height:1.4}
-.gsheet .gact{display:flex;align-items:center;gap:10px}
-.gsheet .gact span{flex:1;font-size:12px;color:#6a7060}
-.gsheet button{border:0;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;background:var(--ink);color:#f5eedd}
-.gsheet button.skip{background:none;color:#6a7060;font-weight:500;padding:8px 4px}
-.spot{position:relative;z-index:50;box-shadow:0 0 0 3px var(--gold),0 0 0 9999px rgba(5,10,8,.0)}
-.gdot{position:absolute;right:-4px;top:-4px;width:16px;height:16px;pointer-events:none}
-.gdot i{position:absolute;inset:0;border-radius:50%;background:var(--gold)}
-.ghand{display:inline-block;font-size:22px;margin-right:6px}
-.viewsw{background:none;border:0;color:var(--mute);font-size:12px;text-decoration:underline;padding:6px 0}
-
-
-/* ===== 做對了的獎勵：嘉年華煙火（取自「小賦免費諮詢按鈕」D1，換成賦展的金綠配色）===== */
-@property --r{syntax:'<angle>';initial-value:0deg;inherits:false}
-.boom{position:fixed;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;pointer-events:none;z-index:70;
-  background:radial-gradient(circle,#d4b87e 5px,transparent 6px) 0 0/31px 29px,radial-gradient(circle,#f5eedd 3px,transparent 4px) 11px 13px/37px 33px,radial-gradient(circle,#7fd1a4 5px,transparent 6px) 5px 7px/27px 41px;
-  -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent);animation:boom 1.1s ease-out forwards}
-.boom.b2{animation-delay:.25s;opacity:0;width:420px;height:420px;margin:-210px 0 0 -210px}
-.pstar{position:fixed;z-index:71;color:#ffe29a;font-size:26px;line-height:1;pointer-events:none;animation:pstar 1s ease-in-out forwards;text-shadow:0 0 10px #d4b87e}
-.gsheet.win{isolation:isolate;animation:party 1.2s ease-in-out}
-.gsheet.win::before{content:"";position:absolute;inset:-6px;border-radius:20px;z-index:-1;background:repeating-conic-gradient(from var(--r),#ffe9a3 0 8deg,#1a3528 8deg 16deg);animation:rot 2.4s linear infinite}
-.gsheet.win::after{content:"";position:absolute;inset:0;border-radius:16px;z-index:-1;background:#f5eedd}
-.gsheet.win p{font-size:24px;text-align:center;margin:6px 0}
-.gsheet.win .gact{visibility:hidden;height:0}
-.wave i{display:inline-block;font-style:normal;animation:jump .9s ease-in-out infinite}
-@keyframes rot{to{--r:360deg}}
-@keyframes boom{from{transform:scale(.3);opacity:1}to{transform:scale(1.5,1.9);opacity:0}}
-@keyframes party{0%,100%{transform:none}20%{transform:translateY(-10px) rotate(-5deg) scale(1.1)}40%{transform:scale(1.14,.88)}60%{transform:translateY(-6px) rotate(5deg) scale(1.07)}80%{transform:scale(.96,1.04)}}
-@keyframes pstar{0%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.5) rotate(90deg);opacity:1}100%{transform:scale(0) rotate(180deg);opacity:0}}
-@keyframes jump{0%,40%,100%{transform:none}20%{transform:translateY(-7px) scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.boom,.pstar{display:none}.gsheet.win,.gsheet.win::before,.wave i{animation:none}}
-
-
-/* 雙向媒合入口 */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.two a{display:block;text-align:center;text-decoration:none;border:1px solid var(--gold-d);border-radius:10px;padding:9px 6px;font-size:14px;font-weight:600;color:var(--gold);background:rgba(212,184,126,.08)}
-.two a[aria-disabled=true]{border-style:dashed;border-color:var(--line);color:var(--mute);font-weight:500}
-.two small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
-.mbar .two{margin-bottom:8px}
-
-/* 最下方：收合列 */
-.rows{border-top:1px solid var(--line);background:var(--panel)}
-.rows details{border-bottom:1px solid rgba(78,94,85,.5);padding:0 clamp(14px,3vw,36px)}
-.rows summary{list-style:none;padding:7px 0;font-size:13px;color:var(--soft);cursor:pointer}
-.rows summary::-webkit-details-marker{display:none}
-.rows summary::before{content:"▸ ";color:var(--gold)}
-.rows details[open] summary::before{content:"▾ "}
-.rows p{margin:0 0 10px;font-size:13px;color:var(--mute);max-width:70em}
-
-@media (max-width:860px){
-  .top{grid-template-columns:1fr}.goal{border-right:0;border-bottom:1px solid var(--line)}
-  main{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.slide::after{font-size:140px}
-}
-@media (prefers-reduced-motion:no-preference){.slide,.side{animation:in .28s ease}}
-@keyframes in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-<div class="top">
-  <div class="goal">
-    <div class="brand"><a href="https://b2bworks.ai">賦展 B2BWorks</a>｜螺絲扣件商機追蹤</div>
-    <p>每天整理還有兩週以上的海外扣件採購，適合就加 LINE 認領。</p>
-    <div class="nums"><span><b id="n-all">0</b>累積</span><span><b id="n-open">0</b>開放中</span><span><b id="n-check">0</b>查證中</span><button class="viewsw" id="help-d" style="padding:0">怎麼用</button></div>
-  </div>
-  <nav class="rail" id="rail" aria-label="每天的商機"></nav>
-</div>
-
-<!-- 商機資料就寫在這裡（搜尋引擎和 AI 讀得到）。每天在最前面加一個 <article>，其他不動。
-     data-status：open（已核實、開放中）｜checking（查證中，不開放認領） -->
-<section id="src" aria-label="全部商機">
-  <h1>螺絲扣件海外商機追蹤</h1>
-  <article id="d-1210A" data-id="1210A" data-date="2026-12-10" data-deadline="2027-02-01T14:00:00+10:00" data-status="open">
-    <h2>六角螺栓、螺帽、方頭木螺絲、墊圈</h2>
-    <p class="en" lang="en">Hexagonal Bolts, Nuts, Coach Screws and Washers</p>
-    <p>買方：<span class="buyer">Energy Queensland Limited</span>｜地點：<span class="place">澳洲・昆士蘭</span>｜類型：<span class="kind">公營電力公司公開招標</span>｜截止：2027/2/1</p>
-    <h3>已確認</h3><ul class="known"><li>買方、品項、截止時間已在公告頁核對（2026/12/10）</li><li>公告頁沒有寫限制哪一國的廠商</li><li>要先在 VendorPanel 註冊成供應商才能投</li></ul>
-    <h3>還不知道</h3><ul class="unknown"><li>規格與數量（註冊後才看得到）</li><li>是否要求澳洲標準或當地庫存</li></ul>
-    <p>適合誰：<span class="fit">做六角螺栓、螺帽、墊圈，有外銷經驗的廠。</span></p>
-    <a class="src" href="https://www.vendorpanel.com.au/PublicTenderAccess.aspx?id=cec3cef1d8924d13b47a1bc750b9d545s524929s1991046f131e478484526408672ab4aas1572" rel="noopener">原始公告</a>
-  </article>
-  <article id="d-1210B" data-id="1210B" data-date="2026-12-10" data-deadline="2027-01-29T10:00:00+02:00" data-status="checking">
-    <h2>電廠用螺栓、螺帽、扣件（60 個月，有需要才叫貨）</h2>
-    <p class="en" lang="en">Supply and delivery of bolts, nuts and fasteners, Duvha Power Station</p>
-    <p>買方：<span class="buyer">Eskom</span>｜地點：<span class="place">南非・普馬蘭加省</span>｜類型：<span class="kind">公營電力公司公開招標</span>｜截止：2027/1/29</p>
-    <h3>已確認</h3><ul class="known"><li>在南非標案列表頁看到品項與截止日（2026/12/10）</li></ul>
-    <h3>還不知道</h3><ul class="unknown"><li>還沒開到標案本身</li><li>是否有在地製造比例的要求，台灣廠可能被擋</li><li>規格與數量</li></ul>
-    <p>適合誰：<span class="fit">查證完才判斷，先不開放認領。</span></p>
-    <a class="src" href="https://easytenders.co.za/tenders-in/mpumalanga" rel="noopener">來源列表</a>
-  </article>
-</section>
-
-<main id="main"></main>
-<div id="m"></div>
-
-<div class="rows">
-  <details><summary>1　怎麼選單</summary><p>只放距離截止還有 14 天以上、買方看得到名字、公告頁不用登入就能開的採購。短天期的不放。每一張都寫明「已確認」和「還不知道」，查證中的不開放認領。</p></details>
-  <details><summary>2　不只看我們整理的：你也可以刊登，或請我們找工廠</summary><p>這裡是雙向的。手上有採購需求想找台灣工廠，可以請我們刊登成一張單；想找某一類工廠，告訴我們產品，我們從全台製造業登記資料裡找名單。兩個都從 LINE 開始。想自己查，<a href="https://b2bworks.ai">b2bworks.ai</a> 的公司查詢現在就能用。</p></details>
-  <details><summary>3　認領之後會發生什麼</summary><p>加 LINE 並送出這張單的編號，機器人會問工廠名稱、主要產品和聯絡人。確認是工廠本人後由專人接手，把規格要出來，再跟你說適不適合。試營運期間不收費。</p></details>
-  <details><summary>4　這個頁面怎麼做的</summary><p>每天的商機是一張可以單獨分享的投影片，沒有用 PowerPoint，是用 AI 直接做成網頁，所以能每天更新、累積、給連結。做法會整理成一門繁體中文課「AI 取代 PPT」，準備中；想先知道的，加 LINE 跟我們說。</p></details>
-  <details><summary>5　我們是誰</summary><p>賦展 B2BWorks 由賦產科技股份有限公司經營，不是製造商，也不代工廠投標；和單上的買方、任何政府機關都沒有關係，內容整理自公開公告，以原始公告為準。<button class="viewsw" id="to-m">切到手機版</button>　完整平台在 <a href="https://b2bworks.ai">b2bworks.ai</a>；海外買家的詢價入口在 <a href="./" lang="en">English page</a>。</p></details>
-</div>
-
-<script>
-const LINE_ID = "@119czdud"; // LINE 官方帳號 ID（例：@abc1234），開好後填這裡
-const PPT_URL = ""; // 繁體中文「AI 取代 PPT」課程站的網址（台灣市場），建好後填這裡；不連英文站
-function pptAd(text) {
-  if (!PPT_URL) return $("span", "", "中文課程準備中");
-  const a = $("a", "", text); a.href = PPT_URL; a.target = "_blank"; a.rel = "noopener"; return a;
-}
-document.documentElement.classList.add("js");
-const txt = (el, sel) => (el.querySelector(sel) || {}).textContent || "";
-const OPPS = [...document.querySelectorAll("#src article")].map(a => ({
-  id: a.dataset.id, date: a.dataset.date, deadline: a.dataset.deadline, status: a.dataset.status,
-  title: txt(a, "h2"), en: txt(a, ".en"), buyer: txt(a, ".buyer"), place: txt(a, ".place"), kind: txt(a, ".kind"), fit: txt(a, ".fit"),
-  known: [...a.querySelectorAll(".known li")].map(l => l.textContent), unknown: [...a.querySelectorAll(".unknown li")].map(l => l.textContent),
-  src: (a.querySelector("a.src") || {}).href || "#"
-})).sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
-const $ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const days = [...new Set(OPPS.map(o => o.date))];
-const daysLeft = o => Math.ceil((new Date(o.deadline) - Date.now()) / 86400000);
-const fmt = iso => { const d = new Date(iso); return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); };
-const label = o => o.status === "checking" ? "查證中" : daysLeft(o) < 0 ? "已截止" : "開放中";
-
-let cur = null; // 目前的商機 id；null 表示累積表
-
-function readHash() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h === "all") return null;
-  const byId = OPPS.find(o => o.id === h);
-  if (byId) return byId.id;
-  const byDay = OPPS.find(o => o.date === h);
-  return (byDay || OPPS[0] || {}).id || null;
-}
-
-function drawRail() {
-  const rail = document.getElementById("rail");
-  rail.textContent = "";
-  days.forEach(d => {
-    const list = OPPS.filter(o => o.date === d);
-    const box = $("div", "day" + (list.some(o => o.id === cur) ? " on" : ""));
-    box.append($("span", "tile", d.slice(5).replace("-", "/") + "・" + list.length + " 張"));
-    const ul = $("ul");
-    list.forEach(o => {
-      const b = $("button", o.id === cur ? "on" : "", o.title);
-      b.title = o.title;
-      b.onclick = () => { location.hash = o.id; };
-      const li = $("li"); li.append(b); ul.append(li);
-    });
-    box.append(ul); rail.append(box);
-  });
-  const all = $("button", "allbtn" + (cur === null ? " on" : ""), "累積 " + OPPS.length + " 張");
-  all.onclick = () => { location.hash = "all"; };
-  rail.append(all);
-}
-
-function drawSlide(o) {
-  const main = document.getElementById("main");
-  main.textContent = "";
-  const i = OPPS.indexOf(o);
-  const s = $("section", "slide"); s.dataset.no = o.id;
-  const navs = $("div", "navs");
-  const prev = $("button", "", "‹"), next = $("button", "", "›");
-  prev.setAttribute("aria-label", "上一張"); next.setAttribute("aria-label", "下一張");
-  prev.onclick = () => step(-1); next.onclick = () => step(1);
-  navs.append(prev, next);
-  s.append(navs, $("span", "tag" + (o.status === "checking" ? " checking" : ""), label(o) + "・" + o.kind), $("h1", "", o.title), $("p", "en", o.en));
-  const dl = $("dl", "facts");
-  [["買方", o.buyer], ["地點", o.place], ["截止", fmt(o.deadline)]].forEach(([k, v]) => { const w = $("div"); w.append($("dt", "", k), $("dd", "", v)); dl.append(w); });
-  const fit = $("p", "fit"); fit.append($("b", "", "適合誰　"), document.createTextNode(o.fit));
-  s.append(dl, fit);
-  const made = $("div", "made", "這一頁不是 PPT，是用 AI 做的投影片。");
-  made.append(pptAd("想自己做一份 →")); s.append(made);
-
-  const side = $("aside", "side");
-  const c = $("div", "count"); const left = daysLeft(o);
-  c.append($("b", "", left < 0 ? "—" : String(left)), $("span", "", left < 0 ? "已截止" : "天後截止（" + fmt(o.deadline) + "）"));
-  const box = $("div", "box");
-  const mk = (title, cls, arr) => { box.append($("h2", cls, title)); const ul = $("ul"); arr.forEach(t => ul.append($("li", "", t))); box.append(ul); };
-  mk("已確認", "ok", o.known); mk("還不知道", "no", o.unknown);
-  const cta = $("a", "cta");
-  if (o.status !== "open" || left < 0) { cta.textContent = o.status === "checking" ? "查證中，還不開放認領" : "這張已截止"; cta.setAttribute("aria-disabled", "true"); }
-  else if (!LINE_ID) { cta.textContent = "LINE 官方帳號準備中（編號 " + o.id + "）"; cta.setAttribute("aria-disabled", "true"); }
-  else { cta.textContent = "加 LINE，我要這張單"; cta.href = "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent("我要這張單 " + o.id); cta.target = "_blank"; cta.rel = "noopener"; }
-  const src = $("div", "srcl"); const a = $("a", "", "看原始公告"); a.href = o.src; a.target = "_blank"; a.rel = "noopener"; src.append(a, document.createTextNode("　編號 " + o.id + "・" + (i + 1) + " / " + OPPS.length));
-  side.append(c, box, cta, twoWay(), src);
-  main.append(s, side);
-}
-
-function drawTable() {
-  const main = document.getElementById("main");
-  main.textContent = "";
-  const wrap = $("div", "table"), t = $("table"), th = $("thead"), tb = $("tbody"), hr = $("tr");
-  ["剩幾天", "品項", "買方", "地點", "截止", "狀態", "上架日"].forEach(h => hr.append($("th", "", h)));
-  th.append(hr);
-  OPPS.slice().sort((a, b) => daysLeft(a) - daysLeft(b)).forEach(o => {
-    const tr = $("tr"); const left = daysLeft(o);
-    tr.append($("td", "d", left < 0 ? "—" : left + " 天"), $("td", "", o.title), $("td", "", o.buyer), $("td", "", o.place), $("td", "", fmt(o.deadline)), $("td", "", label(o)), $("td", "", o.date.slice(5).replace("-", "/")));
-    tr.tabIndex = 0;
-    tr.onclick = () => { location.hash = o.id; };
-    tr.onkeydown = e => { if (e.key === "Enter") location.hash = o.id; };
-    tb.append(tr);
-  });
-  t.append(th, tb); wrap.append(t); main.append(wrap);
-}
-
-function step(n) {
-  if (cur === null) return;
-  const i = OPPS.findIndex(o => o.id === cur) + n;
-  if (i >= 0 && i < OPPS.length) location.hash = OPPS[i].id;
-}
-
-function render() {
-  cur = readHash();
-  drawRail();
-  const o = OPPS.find(x => x.id === cur);
-  if (o) drawSlide(o); else drawTable();
-  document.getElementById("n-all").textContent = OPPS.length;
-  document.getElementById("n-open").textContent = OPPS.filter(o => o.status === "open" && daysLeft(o) >= 0).length;
-  document.getElementById("n-check").textContent = OPPS.filter(o => o.status === "checking").length;
-}
-
-/* ===== 手機專屬版 ===== */
-const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-const forced = store.get("b2b-view");
-const MOB = forced ? forced === "m" : matchMedia("(max-width: 760px)").matches;
-function setView(v) { store.set("b2b-view", v); location.reload(); }
-const toM = document.getElementById("to-m"); if (toM) toM.onclick = () => setView("m");
-
-
-// 雙向媒合：除了每天整理的公開商機，別人也能把單貼上來，或請我們找某一類工廠
-function twoWay() {
-  const box = $("div", "two");
-  [["我有單要刊登", "海外或台灣的採購需求", "我有單要刊登："], ["幫我找工廠", "說產品，我們找名單", "我想找這類工廠："]].forEach(([t, sub, msg]) => {
-    const a = $("a", "", t); a.append($("small", "", LINE_ID ? sub : "LINE 準備中"));
-    if (LINE_ID) { a.href = "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(msg); a.target = "_blank"; a.rel = "noopener"; }
-    else a.setAttribute("aria-disabled", "true");
-    box.append(a);
-  });
-  return box;
-}
-function lineLink(o) { return "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent("我要這張單 " + o.id); }
-function setCta(cta, o) {
-  const left = daysLeft(o);
-  cta.removeAttribute("href"); cta.removeAttribute("aria-disabled");
-  cta.querySelectorAll(".gdot").forEach(x => x.remove());
-  if (o.status !== "open" || left < 0) { cta.textContent = o.status === "checking" ? "查證中，還不開放認領" : "這張已截止"; cta.setAttribute("aria-disabled", "true"); }
-  else if (!LINE_ID) { cta.textContent = "LINE 官方帳號準備中（編號 " + o.id + "）"; cta.setAttribute("aria-disabled", "true"); }
-  else { cta.textContent = "加 LINE，我要這張單"; cta.href = lineLink(o); cta.target = "_blank"; cta.rel = "noopener"; cta.append(pingDot()); }
-}
-// Tailwind：一圈一圈往外擴的提示點
-function pingDot() { const d = $("span", "gdot"); const a = $("i", "animate-ping opacity-75"), b = $("i"); d.append(a, b); return d; }
-
-
-/* ===== 引導：照著做，做對了放嘉年華煙火再進下一步 ===== */
-function celebrate(el) {
-  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = Math.min(Math.max(r.top + r.height / 2, 120), innerHeight - 120);
-  const made = [];
-  ["boom", "boom b2"].forEach(c => { const b = $("div", c); b.style.left = cx + "px"; b.style.top = cy + "px"; made.push(b); });
-  [[-120, -70], [110, -90], [-90, 80], [130, 60], [0, -130], [20, 120]].forEach(([dx, dy], i) => {
-    const st = $("span", "pstar", "✦"); st.style.left = (cx + dx) + "px"; st.style.top = (cy + dy) + "px"; st.style.animationDelay = (i * 0.08) + "s"; made.push(st);
-  });
-  made.forEach(m => document.body.append(m));
-  setTimeout(() => made.forEach(m => m.remove()), 1600);
-}
-function runGuide(steps) {
-  let n = 0, busy = false, un = null, lit = null, dot = null;
-  const shade = $("div", "gshade backdrop-blur-sm transition-opacity duration-300"), sheet = $("div", "gsheet down transition-all duration-300");
-  const p = $("p"), act = $("div", "gact"), cnt = $("span"), skip = $("button", "skip", "略過"), next = $("button", "transition-transform active:scale-95", "下一步");
-  act.append(cnt, skip, next); sheet.append(p, act); document.body.append(shade, sheet);
-  const clear = () => { if (un) { un(); un = null; } if (lit) lit.classList.remove("spot"); if (dot) dot.remove(); };
-  const end = () => { clear(); shade.remove(); sheet.remove(); store.set("b2b-guide", "1"); };
-  const advance = () => { n++; if (n >= steps.length) end(); else show(); };
-  const win = () => {
-    if (busy) return; busy = true;
-    celebrate(lit);
-    p.textContent = ""; const w = $("span", "wave"); [..."做對了！"].forEach((ch, i) => { const c = $("i", "", ch); c.style.animationDelay = (i * 0.1) + "s"; w.append(c); }); p.append(w);
-    sheet.classList.add("win");
-    setTimeout(() => { sheet.classList.remove("win"); busy = false; advance(); }, 1400);
-  };
-  function show() {
-    clear(); const st = steps[n]; lit = st.el(); if (!lit) return advance();
-    lit.classList.add("spot"); dot = pingDot(); lit.append(dot);
-    p.textContent = ""; p.append($("span", "ghand animate-bounce", st.hand), document.createTextNode(st.text));
-    cnt.textContent = (n + 1) + " / " + steps.length + "　照著做一次";
-    next.textContent = n === steps.length - 1 ? "開始看單" : "先跳過這步";
-    if (st.watch) un = st.watch(win);
-  }
-  next.onclick = () => { if (!busy) advance(); };
-  skip.onclick = end; shade.onclick = () => { if (!busy) end(); };
-  show();
-}
-
-function renderMobile() {
-  document.documentElement.classList.add("mob");
-  const m = document.getElementById("m"); m.textContent = "";
-  let idx = Math.max(0, OPPS.findIndex(o => o.id === readHash()));
-
-  const mh = $("div", "mh");
-  const allB = $("button", "", "累積 " + OPPS.length), helpB = $("button", "", "怎麼用"), pcB = $("button", "", "電腦版");
-  mh.append($("div", "b", "賦展｜扣件商機追蹤"), allB, helpB, pcB);
-  pcB.onclick = () => setView("d");
-
-  const chips = $("div", "mchips");
-  const deck = $("div", "mdeck");
-  const dots = $("div", "mdots");
-  const list = $("div", "mlist");
-  const bar = $("div", "mbar"); const cta = $("a", "cta transition-transform duration-150 active:scale-95"); bar.append(twoWay(), cta);
-
-  OPPS.forEach((o, i) => {
-    const c = $("section", "mcard"); c.dataset.id = o.id;
-    c.append($("span", "tag" + (o.status === "checking" ? " checking" : ""), label(o) + "・" + o.kind), $("h1", "", o.title), $("p", "en", o.en));
-    const left = daysLeft(o);
-    const cnt = $("div", "mcount"); cnt.append($("b", "", left < 0 ? "—" : String(left)), $("span", "", left < 0 ? "已截止" : "天後截止（" + fmt(o.deadline) + "）"));
-    const dl = $("dl", "mfacts"); [["買方", o.buyer], ["地點", o.place]].forEach(([k, v]) => { const w = $("div"); w.append($("dt", "", k), $("dd", "", v)); dl.append(w); });
-    const fold = (title, cls, arr, open) => { const d = $("details"); d.open = open; d.append($("summary", cls, title + "（" + arr.length + "）")); const ul = $("ul"); arr.forEach(t => ul.append($("li", "", t))); d.append(ul); return d; };
-    const fit = $("p", "mfit"); fit.append($("b", "", "適合誰　"), document.createTextNode(o.fit));
-    const foot = $("div", "mfoot"); const a = $("a", "", "看原始公告"); a.href = o.src; a.target = "_blank"; a.rel = "noopener";
-    const ad = $("span", "", "這頁是 AI 做的投影片，不是 PPT。"); ad.append(pptAd("想自己做一份 →"));
-    foot.append(a, $("span", "", "編號 " + o.id), ad);
-    c.append(cnt, dl, fit, fold("已確認", "ok", o.known, true), fold("還不知道", "no", o.unknown, false), foot);
-    deck.append(c); dots.append($("i"));
-
-    const row = $("button", "mrow"); const nb = $("b", "", left < 0 ? "—" : String(left)); nb.append($("small", "", left < 0 ? "已截止" : "天"));
-    const tx = $("span", "", o.title); tx.append($("em", "", o.buyer + "・" + o.place + "・" + label(o)));
-    row.append(nb, tx); row.dataset.left = left; row.onclick = () => { showAll(false); go(i, true); };
-    list.append(row);
-  });
-  [...list.children].sort((a, b) => a.dataset.left - b.dataset.left).forEach(r => list.append(r));
-
-  days.forEach(d => {
-    const n = OPPS.filter(o => o.date === d).length;
-    const b = $("button", "", d.slice(5).replace("-", "/") + "・" + n + " 張"); b.dataset.d = d;
-    b.onclick = () => go(OPPS.findIndex(o => o.date === d), true);
-    chips.append(b);
-  });
-
-  m.append(mh, chips, deck, dots, list, bar);
-
-  function paint() {
-    const o = OPPS[idx]; if (!o) return;
-    [...dots.children].forEach((d, i) => d.classList.toggle("on", i === idx));
-    [...chips.children].forEach(b => b.classList.toggle("on", b.dataset.d === o.date));
-    setCta(cta, o);
-    history.replaceState(null, "", "#" + o.id);
-  }
-  function go(i, smooth) { idx = i; const c = deck.children[i]; if (c) deck.scrollTo({ left: c.offsetLeft - (deck.clientWidth - c.clientWidth) / 2, behavior: smooth ? "smooth" : "auto" }); paint(); }
-  function showAll(on) { document.documentElement.classList.toggle("showall", on); allB.classList.toggle("on", on); allB.textContent = on ? "回到今天" : "累積 " + OPPS.length; bar.style.display = on ? "none" : ""; }
-  allB.onclick = () => showAll(!document.documentElement.classList.contains("showall"));
-  let t; deck.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
-    const mid = deck.scrollLeft + deck.clientWidth / 2; let best = 0, bd = 1e9;
-    [...deck.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
-    if (best !== idx) { idx = best; paint(); }
-  }, 80); });
-  requestAnimationFrame(() => go(idx, false));
-
-  const mSteps = [
-    OPPS.length > 1 && { el: () => deck, hand: "👉", text: "用手指左右滑，換到下一張單。",
-      watch: cb => { const from = idx; const h = () => setTimeout(() => { if (idx !== from) cb(); }, 220); deck.addEventListener("scroll", h); return () => deck.removeEventListener("scroll", h); } },
-    { el: () => deck.children[idx].querySelector(".mcount"), hand: "⏳", text: "點一下這個數字：這是離截止還有幾天，不到兩週的單我們不放。",
-      watch: cb => { const t = deck.children[idx].querySelector(".mcount"); t.addEventListener("click", cb); return () => t.removeEventListener("click", cb); } },
-    { el: () => bar, hand: "👇", text: "點一下最下面這顆。之後看到適合的單，按它加 LINE 就算認領，不用填表。",
-      watch: cb => { const h = e => { e.preventDefault(); e.stopPropagation(); cb(); }; bar.addEventListener("click", h, true); return () => bar.removeEventListener("click", h, true); } }
-  ].filter(Boolean);
-  helpB.onclick = () => runGuide(mSteps);
-  if (!store.get("b2b-guide")) setTimeout(() => runGuide(mSteps), 600);
-}
-
-const dSteps = [
-  OPPS.length > 1 && { el: () => document.getElementById("rail"), hand: "👆", text: "在上面的日期軌道，點另一張單。",
-    watch: cb => { const from = cur; const h = () => { if (cur !== null && cur !== from) cb(); }; addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); } },
-  { el: () => document.querySelector(".allbtn"), hand: "👉", text: "點右上的「累積」，看全部的單，依剩幾天排好。",
-    watch: cb => { const h = () => { if (cur === null) cb(); }; addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); } },
-  { el: () => document.querySelector("tbody tr"), hand: "👇", text: "點任一列回到那張單。適合就按右邊的 LINE 按鈕認領。",
-    watch: cb => { const h = () => { if (cur !== null) cb(); }; addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); } }
-].filter(Boolean);
-if (MOB) renderMobile(); else { document.getElementById("help-d").onclick = () => runGuide(dSteps); if (!store.get("b2b-guide")) setTimeout(() => runGuide(dSteps), 700); addEventListener("hashchange", render); addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }); render(); }
-</script>
-</body>
-</html>
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:grid;grid-template-columns:1fr 2.6fr;background:var(--deep)}
+.goal{padding:12px 20px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:1px solid var(--line)}.goal a{font-size:14px;color:var(--gold);font-weight:700}.goal b{font-family:var(--serif);font-weight:900;font-size:clamp(18px,1.7vw,26px);line-height:1.3}
+#toc{display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding:28px 14px 10px}#toc::before{content:"";position:absolute;left:22px;right:22px;top:15px;height:5px;border-radius:9px;background:repeating-linear-gradient(115deg,var(--gold) 0 5px,#8a6c2c 5px 10px)}
+#mv{position:absolute;top:2px;left:0;width:32px;height:32px;color:var(--dark);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}#mv svg{width:32px;height:32px;fill:var(--gold);stroke:var(--deep);stroke-width:6}
+.c{padding:8px 4px 0}.c strong{display:block;font-size:15px;font-weight:900;padding-left:8px;color:var(--gold)}.c div{display:flex;flex-wrap:wrap;gap:0 2px}.c button{font-size:14px;min-height:30px;padding:2px 8px;border-radius:8px;color:var(--mute)}.c button[aria-current]{background:var(--gold);color:var(--dark);font-weight:900}
+main{display:grid;grid-template-columns:minmax(300px,34%) 1fr;min-height:0}
+.ls{background:var(--sea);padding:14px;display:flex;flex-direction:column;gap:8px;min-height:0}.ls h2{font-size:15px;font-weight:700;color:var(--mute);display:flex;justify-content:space-between;align-items:center}.ls h2 span{display:flex;gap:6px}.ls h2 button{width:44px;height:36px;border-radius:9px;background:var(--bg);font-weight:900}
+#list{display:grid;gap:7px;grid-auto-rows:minmax(0,1fr);flex:1;min-height:0}
+.o{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;background:var(--bg);border-radius:12px;padding:5px 14px 5px 10px;max-height:92px}.o svg{width:34px;height:34px;color:var(--gold)}.o b{display:block;font-size:16.5px;line-height:1.3}.o i{font-style:normal;font-size:14px;color:var(--mute)}.o .num{font-size:32px}.o[aria-pressed=true]{background:var(--ink);color:var(--dark)}.o[aria-pressed=true] i{color:#46523f}.o[aria-pressed=true] svg{color:#8a5f12}.o .num.hot{color:var(--red)}.o[aria-pressed=true] .num.hot{color:#c23f16}
+.v{padding:clamp(16px,3.4vh,44px) clamp(20px,3.6vw,60px);display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.8vh,18px);min-height:0;position:relative;overflow:hidden}.v>svg.bg{position:absolute;right:-6%;bottom:-16%;width:46%;color:var(--sea);z-index:-1;stroke-width:4}
+.v h1{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.4vw,58px);line-height:1.18}.v .m{color:var(--mute);font-size:16px}.v .m b{color:var(--ink)}
+.dd{display:flex;align-items:flex-end;gap:12px}.dd .num{font-size:clamp(76px,12.5vh,140px);color:var(--red)}.dd span:last-child{font-weight:700;font-size:18px;line-height:1.35}
+.v ul,.v ol{display:grid;gap:8px;list-style-position:inside;font-size:clamp(16px,1.35vw,21px);line-height:1.5}.v ul{list-style:none}.v li.y::before,.v li.q::before{content:"";display:inline-block;width:13px;height:13px;margin-right:11px;background:#5fc48f;border-radius:50%}.v li.q::before{background:none;border:3px solid var(--red)}
+.tag{align-self:flex-start;border-radius:99px;padding:3px 14px;font-weight:700;font-size:14px;background:#1f5c3e}.tag.q{background:#7a3316}.go{display:flex;gap:10px;flex-wrap:wrap}.go a{min-width:170px}
+main.w{grid-template-columns:1fr}main.w .ls{display:none}main.w .v{align-items:flex-start;max-width:1000px}
+footer{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep);font-size:14.5px;position:relative}summary{padding:11px 20px;cursor:pointer;font-weight:700}details div{position:absolute;left:0;right:0;bottom:100%;background:var(--ink);color:var(--dark);padding:18px 22px;line-height:1.7;z-index:5}
+.sm{display:none}
+@media(max-width:860px) and (orientation:portrait){header{grid-template-columns:1fr}.goal{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;padding:7px 12px;border:0}.goal a{white-space:nowrap}.goal b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#toc{padding:21px 5px 5px}#toc::before{top:9px;height:4px}#mv,#mv svg{width:24px;height:24px}#mv{top:0}.c{padding:5px 0 0}.c strong{font-size:13px;padding-left:5px}.c div{flex-direction:column}.c button{font-size:13px;min-height:29px;padding:1px 5px;text-align:left}
+main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}main.w{grid-template-rows:1fr}.ls{padding:8px 0 8px 10px}.ls h2{display:none}#list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:7px;flex:none}.o{flex:0 0 118px;scroll-snap-align:start;grid-template-columns:1fr auto;padding:7px 10px;gap:0 4px}.o svg{display:none}.o b{font-size:14.5px;grid-column:1}.o b .lg{display:none}.o b .sm{display:inline}.o i{display:none}.o .num{font-size:25px}
+.v{padding:12px 16px;gap:9px}.v h1{font-size:25px}.v .m{font-size:14.5px;line-height:1.45}.dd .num{font-size:74px}.dd span:last-child{font-size:15px}.v ul,.v ol{font-size:16px;gap:6px}.go{display:grid;grid-template-columns:1fr 1fr;gap:8px}.go a{min-width:0;font-size:16px;min-height:50px}summary{padding:10px 8px;font-size:13px}details div{font-size:14.5px;padding:14px 16px}}
+@media(min-height:740px) and (max-width:860px) and (orientation:portrait){.v{justify-content:space-evenly;padding:18px 18px}.v h1{font-size:34px}.v .m{font-size:17px}.dd .num{font-size:138px}.dd span:last-child{font-size:20px}.v ul,.v ol{font-size:19px;gap:12px}.go{width:100%}.go a{min-height:58px;font-size:18px}.go a:only-child{grid-column:1/-1}.o{padding:13px 12px}.v>svg.bg{width:62%;right:-14%;top:4%;bottom:auto}}
+@media(max-height:480px) and (orientation:landscape){header{grid-template-columns:150px 1fr}.goal{padding:4px 10px}.goal a{font-size:12.5px}.goal b{font-size:13.5px}#toc{padding:16px 8px 2px}#toc::before{top:6px;height:4px}#mv,#mv svg{width:18px;height:18px}#mv{top:0}.c{padding:2px 0 0}.c strong{font-size:12.5px;padding-left:5px}.c button{font-size:12px;min-height:22px;padding:0 5px}
+main{grid-template-columns:230px 1fr}.ls{padding:6px;gap:4px}.ls h2{font-size:12px}.ls h2 button{height:26px}.o{padding:1px 9px 1px 6px;border-radius:8px;grid-template-columns:20px 1fr auto;gap:6px}.o svg{width:20px;height:20px}.o b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.o b .lg{display:none}.o b .sm{display:inline}.o i{display:none}.o .num{font-size:19px}#list{gap:4px}
+.v{padding:6px 16px;gap:4px}.v h1{font-size:19px}.v .m{font-size:13px;line-height:1.35}.dd .num{font-size:42px}.dd span:last-child{font-size:13px}.v ul,.v ol{font-size:13.5px;gap:2px}.go a{min-height:40px;font-size:14.5px;padding:2px 12px;min-width:120px}.tag{font-size:12px;padding:1px 10px}summary{padding:3px 12px;font-size:12px}details div{font-size:13px;padding:8px 14px;line-height:1.5}}
+</style></head><body>
+<header><div class="goal"><a href="index.html">← 首頁</a><b>找到適合的單，加 LINE 認領</b></div><nav id="toc" aria-label="大綱"></nav></header>
+<main id="m"><section class="ls"><h2><i id="lt" style="font-style:normal"></i><span id="pg"></span></h2><div id="list"></div></section><section class="v" id="v" aria-live="polite"></section></main>
+<footer><details><summary>怎麼選單</summary><div>每天找，只放離截止還有 14 天以上的新單。買方要有名字，公告要不用登入就能打開。過了截止日自動移到「已截止」。查證中的先不開放認領。</div></details><details><summary>常見問題</summary><div>要付費嗎？試營運期間工廠免費。<br>會代替我投標嗎？不會，投標和報價都由你決定。<br>一張單只給一家嗎？不是，公開標案誰都能投，我們幫你讀懂、準備回覆。</div></details><details><summary>我們是誰</summary><div>賦展 B2BWorks 由賦產科技股份有限公司經營，不是製造商。我們與買方、任何政府機關都沒有關係，內容整理自公開公告，以原始公告為準。</div></details></footer>
+<div id="data"><h2>海外螺絲扣件採購</h2><article id="d-1222A"><h3>匈牙利：鐵道用 GEO 螺栓</h3><p lang="en">GEO screws for railway track</p><p>買方：匈牙利國鐵 MÁV。截止：2027-01-22。適合：做軌道螺栓、大規格熱鍛螺栓的廠。</p><p>已確認：公告編號 876157-2026，今天在歐盟採購網核對；公告標明適用 WTO 政府採購協定；公告有寫外國廠商要交哪些證明。還不知道：規格、數量（要進匈牙利採購系統看）；公告沒寫可以用英文投標。</p><p>用匈牙利文投標，文件在匈牙利電子採購系統。</p></article><article id="d-1222B"><h3>芬蘭：螺栓、螺帽、螺絲、墊圈</h3><p lang="en">Bolts, nuts, screws, washers (lot 1)</p><p>買方：赫爾辛基大眾運輸。截止：2027-01-29。適合：標準品齊全，能配多種規格的廠或貿易商。</p><p>已確認：公告編號 889227-2026，今天在歐盟採購網核對；第 1 分項只買扣件，其他分項是工具、耗材；公告標明適用 WTO 政府採購協定。還不知道：每年大約買多少；能不能只供貨、不做上架服務。</p><p>用芬蘭文投標，1/19 前可以提問。</p></article><article id="d-1222C"><h3>北馬其頓：滾輪用固定件</h3><p lang="en">Fastening elements for rollers</p><p>買方：FOD Novaci。截止：2027-01-14。適合：能照圖做固定件的廠。</p><p>已確認：公告編號 880409-2026，今天在歐盟採購網核對；可以用英文投標，比最低價；公告標明適用 WTO 政府採購協定。還不知道：規格、數量、圖面（在標案文件裡）。</p><p>用英文投標，文件在北馬其頓電子採購網。</p></article><article id="d-1222D"><h3>波蘭：螺絲、扣件、釘子</h3><p lang="en">Bolts, fastening elements, nails</p><p>買方：波蘭南方煤礦公司 PKW。截止：2027-01-22。適合：有歐洲經銷商或代理的廠。</p><p>已確認：公告編號 871780-2026，今天在歐盟採購網核對；分成兩組，可以看哪一組適合。還不知道：台灣廠能不能投（公告標明不適用 WTO 協定）；規格、數量在附件 5。</p><p>用波蘭文投標，先問買方收不收歐盟以外的廠。</p></article><article id="d-1222E"><h3>愛沙尼亞：礦坑錨桿的鎖件</h3><p lang="en">Anchor locks for GEWI bars</p><p>買方：Enefit Industry。截止：2027-01-12。適合：做錨栓、鋼筋續接器、礦用鎖件的廠。</p><p>已確認：公告編號 851103-2026，今天在歐盟採購網核對；要交至少 10 個樣品做測試；公告標明適用 WTO 政府採購協定。還不知道：尺寸、數量（在標案文件裡）；樣品最晚哪天要到。</p><p>用愛沙尼亞文投標，樣品要先寄到。</p></article><article id="d-1210A"><h3>澳洲：六角螺栓、螺帽、墊圈</h3><p lang="en">Hexagonal bolts, nuts, coach screws and washers</p><p>買方：Energy Queensland。截止：2027-02-01。適合：做六角螺栓、螺帽、墊圈，有外銷經驗的廠。</p><p>已確認：公告頁今天重開確認仍開放；用在架空配電線路；公告頁沒寫限制哪一國的廠商。還不知道：規格、數量（註冊後才看得到）；要不要澳洲標準或當地庫存。</p><p>用英文投標，先在 VendorPanel 註冊成供應商。</p></article><article id="d-1210B"><h3>南非：電廠螺栓、螺帽，5 年份</h3><p lang="en">Bolts, nuts and fasteners, Duvha Power Station</p><p>買方：Eskom。截止：2027-01-29。適合：查證完再判斷。</p><p>已確認：標案編號 E3713GXMPDUV，多個標案網站都列出；5 年期，有需要才叫貨。還不知道：還沒開到 Eskom 的原始公告；有沒有規定要用南非製造。</p><p>先不開放認領，查到原始公告再打開。</p></article></div>
+<script src="data.js"></script><script src="lib.js"></script><script>{
+const T=[['單庫',[['all','全部'],['soon','快截止'],['new','新進'],['past','已截止']]],['這張單',[['sum','重點'],['known','已確認'],['ask','還不知道'],['how','怎麼投']]],['認領',[['step','三步驟'],['after','認領之後']]],['找工廠',[['post','刊登需求'],['find','幫我找廠']]],['關於',[['made','這頁怎麼做']]]];
+const X={step:['認領只要三步',`<ol><li>按「我要這張單」，打開 LINE</li><li>回答工廠名稱、主要產品、怎麼稱呼你</li><li>專人接手，跟你一起看規格</li></ol>`,[['all','回去選單']],'nut'],
+after:['認領之後，我們幫你做這些',`<ul><li class="y">把標案重點翻成中文</li><li class="y">列出要準備的文件</li><li class="y">草擬回覆買方的信，你確認才寄</li><li class="q">報價、交期、投不投，由你決定</li></ul>`,[['all','回去選單']],'bolt'],
+post:['手上有採購需求？刊登成一張單',`<ul><li class="y">說你要什麼、多少、什麼時候要</li><li class="y">我們整理成一張單，讓工廠來認領</li></ul>`,[[line('我想刊登採購需求'),'用 LINE 刊登']],'nut'],
+find:['想找某一種工廠？跟我們說',`<ul><li class="y">說產品、材質、大概數量</li><li class="y">我們從台灣製造業登記資料裡找</li></ul>`,[[line('請幫我找工廠'),'用 LINE 說需求'],['https://b2bworks.ai','自己查公司']],'rail'],
+made:['這頁沒有用 PowerPoint',`<p class="m">每張單都是一張可以單獨傳出去的簡報，用 AI 直接做成網頁，所以能每天更新。想學怎麼做，有免費中文課。</p>`,[['https://opsprooflab.github.io/zh.html','看免費課'],['all','回去選單']],'anchor']};
+const FT={all:()=>LIVE,soon:()=>LIVE.slice().sort((a,b)=>left(a)-left(b)),new:()=>{const d=LIVE.map(o=>o.date).sort().pop();return LIVE.filter(o=>o.date===d)},past:()=>PAST},FN={all:'全部開放的單',soon:'先截止的排前面',new:'最新找到的單',past:'已經截止的單'};
+let f='all',sub='sum',cur=(OPEN[0]||LIVE[0]||ORDERS[0]).id,sec=0,view='all',pg=0;
+$('#toc').innerHTML='<i id="mv">'+icon('nut')+'</i>'+T.map(([t,s])=>`<div class="c"><strong>${t}</strong><div>${s.map(x=>`<button data-h="${x[0]}">${x[1]}</button>`).join('')}</div></div>`).join('');
+const per=()=>innerWidth<861&&innerHeight>innerWidth?99:Math.max(3,Math.min(7,Math.floor(($('#list').clientHeight+7)/(innerHeight<481?26:66))));
+const go=()=>{const h=location.hash.slice(1),m=h.match(/^([0-9]{4}[A-Z])(?:-(\w+))?$/);
+if(m&&ORDERS.some(o=>o.id===m[1])){cur=m[1];sub=['known','ask','how'].includes(m[2])?m[2]:'sum';sec=1;view=sub;if(!FT[f]().some(o=>o.id===cur))f=FT.all().some(o=>o.id===cur)?'all':'past'}
+else if(FT[h]){f=h;sec=0;view=h;pg=0;sub='sum';const l=FT[f]();if(l.length)cur=l[0].id}
+else if(X[h]){sec=h==='step'||h==='after'?2:h==='made'?4:3;view=h}else{sec=0;view=f='all'}draw()};
+const list=()=>{const l=FT[f](),n=per(),mx=Math.max(1,Math.ceil(l.length/n));if(sec===1){const i=l.findIndex(o=>o.id===cur);if(i>=0)pg=Math.floor(i/n)}pg=Math.min(pg,mx-1);$('#lt').textContent=FN[f]+'・'+l.length+' 張';$('#pg').innerHTML=mx>1?`<button data-p="-1" aria-label="上一頁">‹</button><button data-p="1" aria-label="下一頁">›</button>`:'';
+$('#list').innerHTML=l.slice(pg*n,pg*n+n).map(o=>`<button class="o" data-o="${o.id}" aria-pressed="${o.id===cur}">${icon(o.ic)}<span><b><span class="lg">${esc(o.c)}・${esc(o.t)}</span><span class="sm">${esc(o.c)}</span></b><i>${esc(o.buyer)}${claim(o)||!live(o)?'':'・查證中'}</i></span><span class="num${left(o)<=21?' hot':''}">${Math.max(0,left(o))}</span></button>`).join('')||'<p>目前沒有。</p>'};
+const btn=(u,t,c)=>{const e=/^http/.test(u);return `<a class="${c}" href="${e?u:'#'+u}"${e?' target="_blank" rel="noopener"':''}${u.includes('line.me')?' data-claim':''}>${t}</a>`};
+const draw=()=>{const w=sec>1;$('#m').className=w?'w':'';if(!w)list();
+document.querySelectorAll('#toc button').forEach(b=>{b.dataset.h===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+const c=document.querySelectorAll('.c')[sec];$('#mv').style.transform=`translateX(${c.offsetLeft+6}px) rotate(${sec*120}deg)`;
+if(w){const x=X[view];$('#v').innerHTML=icon(x[3],'bg')+`<h1>${x[0]}</h1>${x[1]}<div class="go">${x[2].map((b,i)=>btn(b[0],b[1],i?'gh':'cta')).join('')}</div>`;return}
+if(!FT[f]().length){$('#v').innerHTML='<h1>目前沒有已截止的單</h1><p class="m">過了截止日的單會自動移到這裡。</p>';return}
+const o=ORDERS.find(x=>x.id===cur),d=left(o),li=(a,k)=>`<ul>${a.map(s=>`<li class="${k}">${esc(s)}</li>`).join('')}</ul>`;
+const B={sum:`<div class="dd"><span class="num">${Math.max(0,d)}</span><span>天後截止<br>${md(o)}</span></div><p class="m"><b>適合</b>　${esc(o.fit)}</p>`,known:`<p class="m"><b>已確認</b></p>${li(o.known,'y')}`,ask:`<p class="m"><b>還不知道</b>，認領後一起問</p>${li(o.unknown,'q')}`,how:`<p class="m"><b>怎麼投</b></p><ul><li class="y">${esc(o.how)}</li></ul><p class="m"><a href="${o.src}" target="_blank" rel="noopener">打開原始公告</a>　<span lang="en">${esc(o.en)}</span></p>`};
+$('#v').innerHTML=icon(o.ic,'bg')+`<span class="tag${claim(o)?'':' q'}">${!live(o)?'已截止':claim(o)?'可以認領':'查證中'}・${o.id}</span><div><h1>${esc(o.t)}</h1><p class="m">${esc(o.c)}・${esc(o.buyer)}・${esc(o.kind)}</p></div>${B[sub]}<div class="go">${claim(o)?btn(line('我要這張單 '+o.id),'我要這張單','cta'):live(o)?btn(line('查證好通知我 '+o.id),'查證好通知我','cta'):''}${sub==='sum'?btn(o.id+'-known','看已確認的事','gh'):sub==='known'?btn(o.id+'-ask','看還不知道的','gh'):sub==='ask'?btn(o.id+'-how','看怎麼投','gh'):btn(o.id,'回重點','gh')}</div>`;
+const s=$('.o[aria-pressed=true]');if(s&&$('#list').scrollWidth>$('#list').clientWidth)$('#list').scrollLeft=s.offsetLeft-$('#list').offsetLeft-10};
+$('#toc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=b.dataset.h;location.hash=B4.includes(h)?cur+(h==='sum'?'':'-'+h):h};const B4=['sum','known','ask','how'];
+$('.ls').onclick=e=>{const o=e.target.closest('[data-o]'),p=e.target.closest('[data-p]');if(o)location.hash=o.dataset.o+(sub==='sum'||sec===0?'':'-'+sub);if(p){const n=Math.ceil(FT[f]().length/per());const q=(pg+ +p.dataset.p+n)%n;if(sec===1){sec=0;view=f}pg=q;list()}};
+document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>d.open&&document.querySelectorAll('details').forEach(o=>o!==d&&(o.open=false)));
+addEventListener('hashchange',go);addEventListener('resize',draw);go();document.fonts&&document.fonts.ready.then(draw)}
+</script></body></html>

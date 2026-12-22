@@ -1,0 +1,10 @@
+const $=s=>document.querySelector(s),LINE='@119czdud';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()),live=o=>new Date(o.dl)>Date.now(),left=o=>Math.round((day0(new Date(o.dl))-day0(new Date()))/864e5),md=o=>{const d=new Date(o.dl);return d.getMonth()+1+'/'+d.getDate()};
+const line=t=>'https://line.me/R/oaMessage/'+encodeURIComponent(LINE)+'/?'+encodeURIComponent(t);
+const claim=o=>o.st==='open'&&live(o);
+const LIVE=ORDERS.filter(live),OPEN=LIVE.filter(claim),PAST=ORDERS.filter(o=>!live(o));
+const ICON={bolt:'<path d="M28 10h44l10 16-10 16H28L18 26z"/><path d="M38 42v48h24V42M38 54l24 8M38 66l24 8M38 78l24 8"/>',nut:'<path d="M50 8l37 21v42L50 92 13 71V29z"/><circle cx="50" cy="50" r="19"/>',rail:'<path d="M34 8h32v16H34zM24 24h52v12H24z"/><path d="M38 36v42l12 14 12-14V36M38 48l24 8M38 60l24 8M38 72l24 8"/>',anchor:'<path d="M42 6h16v88H42zM42 18l16 6M42 76l16 6M42 88l16 6"/><path d="M22 34h56l8 17-8 17H22l-8-17z"/>'};
+const icon=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 100 100" aria-hidden="true">${ICON[k]||ICON.nut}</svg>`;
+const boom=el=>{const r=el.getBoundingClientRect();for(let i=0;i<54;i++){const e=document.createElement('i'),a=Math.random()*6.28,d=90+Math.random()*230;e.className='boom';e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;background:${['#e2be74','#ff7a4d','#f7f1e5','#5fc48f'][i%4]};border-radius:${i%3?0:9}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-90}px`;document.body.append(e);setTimeout(()=>e.remove(),1050)}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-claim]');if(a)boom(a)});

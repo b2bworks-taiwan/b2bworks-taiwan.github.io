@@ -1,10 +1,9 @@
-# B2BWorks Fasteners (賦展 B2BWorks)
+# 賦展 B2BWorks 螺絲扣件商機
 
-> RFQ matching service that connects overseas buyers with fastener factories in Kaohsiung, Taiwan. Free for buyers. Run by Flow Chain Tech Co., Ltd. (Taiwan). Pilot stage.
+> 每天整理海外的螺絲、螺帽、扣件採購，翻成中文重點給台灣工廠。工廠加 LINE @119czdud 認領，試營運期間免費。由賦產科技股份有限公司經營，不是製造商，也不代工廠投標。
 
-B2BWorks is not a manufacturer. A buyer sends one RFQ (screws, bolts, nuts, washers, threaded rod, custom cold-forged parts). B2BWorks matches it by product type with up to 5 registered fastener factories in Kaohsiung, whose Gangshan district is the centre of Taiwan's fastener industry. Factories that accept the RFQ reply to the buyer by email in English and deal with the buyer directly. B2BWorks confirms factories are registered manufacturers in Taiwan but does not audit quality.
-
-## Pages
-- [Send an RFQ (English, for buyers)](https://b2bworks-taiwan.github.io/)
-- [Factory entrance (Traditional Chinese, for Taiwanese factories)](https://b2bworks-taiwan.github.io/factory.html)
-- [Main platform](https://b2bworks.ai)
+## 頁面
+- [首頁：正在採購的國家（中文，給工廠）](https://b2bworks-taiwan.github.io/)
+- [單庫：每張單的截止日、已確認與還不知道的事](https://b2bworks-taiwan.github.io/tracker.html)
+- [For overseas buyers (English)](https://b2bworks-taiwan.github.io/en.html)
+- [主平台](https://b2bworks.ai)
