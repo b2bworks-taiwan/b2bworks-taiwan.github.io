@@ -8,3 +8,6 @@
 - [For overseas buyers (English)](https://b2bworks-taiwan.github.io/en.html)
 - [每日影片：YouTube 螺絲雷達](https://www.youtube.com/@boltradartw)
 - [主平台](https://b2bworks.ai)
+
+## Related sites (same editor)
+- [矽谷找台廠](https://sv-finds-tw.github.io/): 在找台灣工廠的新創
