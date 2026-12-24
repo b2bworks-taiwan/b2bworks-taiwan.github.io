@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="land.js"></script><script src="lib.js"></script><script>
+const land=new Path2D(LAND),mer=(lo,la)=>[500+368*(lo-82)*Math.PI/180,380-368*(Math.log(Math.tan(Math.PI/4+la*Math.PI/360))-Math.log(Math.tan(Math.PI/4+24*Math.PI/360)))],TW=mer(121,23.7),AU=mer(146.5,-22.5);
+const tag=()=>{RR(210,112,300,58,29,GO);T('今天這張單',W/2,142,38,'#16200f',{st:0})};
+const demo=()=>{x.save();x.globalAlpha=.85;T('示意圖',650,1235,24,'#fff',{st:4});x.restore()};
+// 橫向螺栓（頭在左），給橫擔用
+const boltH=(X,Y,L,s=1)=>{x.save();x.translate(X,Y);x.rotate(-Math.PI/2);x.scale(s,s);rod(0,0,20,L,0,20);hexS(0,-40,40,42,.3);x.restore()};
+const wood=(X,Y,w,h,v)=>{const g=v?x.createLinearGradient(X,0,X+w,0):x.createLinearGradient(0,Y,0,Y+h);[[0,'#5b3a1e'],[.35,'#b9834a'],[.6,'#9a6733'],[1,'#4b2f18']].forEach(q=>g.addColorStop(...q));RR(X,Y,w,h,8,g,'#1a0f06',5);x.save();x.beginPath();x.rect(X+4,Y+4,w-8,h-8);x.clip();x.strokeStyle='rgba(40,22,8,.45)';x.lineWidth=3;for(let i=0;i<7;i++){x.beginPath();if(v){const a=X+w*(i+1)/8;x.moveTo(a,Y);x.bezierCurveTo(a+6,Y+h*.3,a-6,Y+h*.7,a+3,Y+h)}else{const a=Y+h*(i+1)/8;x.moveTo(X,a);x.bezierCurveTo(X+w*.3,a+4,X+w*.7,a-4,X+w,a+2)}x.stroke()}x.restore()};
+const insu=(X,Y)=>{for(let i=0;i<3;i++)RR(X-30+i*4,Y-26-i*24,60-i*8,20,9,'#7b2d1c','#20100a',4);RR(X-9,Y-6,18,14,4,'#7c8a83')};
+// 0 風雨裡的電線桿
+const s0=t=>{x.fillStyle='#17233f';x.fillRect(0,0,W,H);const L=(t>.05&&t<.13)||(t>.78&&t<.9);if(L){x.fillStyle='#5b74b8';x.fillRect(0,0,W,H)}
+ x.strokeStyle='rgba(170,200,255,.45)';x.lineWidth=4;for(let i=0;i<70;i++){const X=rnd(i)*900-60,Y=((rnd(i+50)*1400+t*2300)%1400)-60;x.beginPath();x.moveTo(X,Y);x.lineTo(X-22,Y+74);x.stroke()}
+ if(t>.78&&t<1.0){x.beginPath();x.moveTo(600,0);x.lineTo(540,150);x.lineTo(590,160);x.lineTo(500,330);x.lineWidth=13;x.strokeStyle='#ffe680';x.stroke()}
+ const pop=cl((t-.62)/.3),dr=ei((t-.7)/.7),sw=Math.sin(t*26)*.018*(1-dr);
+ wood(312,520,96,800,1);x.save();x.translate(360,655);x.rotate(sw+dr*.62);wood(-330,-40,660,80,0);for(const X of[-270,-120,120,270])insu(X,-44);
+ x.beginPath();x.arc(0,0,15,0,7);x.fillStyle='#120a04';x.fill();x.restore();
+ x.strokeStyle='#0a0f1c';x.lineWidth=6;for(const d of[-270,-120,120,270]){const a=sw+dr*.62,px=360+Math.cos(a)*d+Math.sin(a)*118,py=655+Math.sin(a)*d-Math.cos(a)*118;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+(d<0?-120:120),py+60,d<0?-40:760,py-30+d*.1);x.stroke()}
+ x.save();const bx=mix(360,470,pop)+dr*210,by=655-pop*60+dr*dr*640;x.translate(bx,by);x.rotate(pop*1.2+dr*7);hexS(0,-34,56,60,.3+t*4);x.restore();spark(360,655,t-.62,26,620,['#ffe680','#fff',RE]);
+ T('這種螺栓',W/2,205,122,IN,{s:1});T('你做得出來嗎？',W/2,350,96,'#ffd84d',{s:1+.03*Math.sin(t*24)});demo()};
+// 1 地圖
+const s1=t=>{const f=t>1.0?eo((t-1.0)/.7):0,z=mix(mix(3.2,1.25,eo(t/.5)),1.95,f),F=[mix(mix(TW[0],(TW[0]+AU[0])/2,eo(t/.5)),AU[0]-10,f),mix(mix(TW[1],(TW[1]+AU[1])/2-20,eo(t/.5)),AU[1]-20,f)];
+ x.fillStyle='#12281e';x.fillRect(0,0,W,H);x.save();x.translate(W/2,660);const k=z*.8;x.scale(k,k);x.translate(-F[0],-F[1]);x.fillStyle='#2c5a43';x.fill(land);
+ const p=eo((t-.3)/.7),C=[(TW[0]+AU[0])/2+120,(TW[1]+AU[1])/2],pt=u=>[(1-u)**2*TW[0]+2*u*(1-u)*C[0]+u*u*AU[0],(1-u)**2*TW[1]+2*u*(1-u)*C[1]+u*u*AU[1]];x.beginPath();x.moveTo(...TW);for(let u=0;u<=p;u+=.02)x.lineTo(...pt(u));x.strokeStyle=GO;x.lineWidth=9/k;x.setLineDash([22/k,14/k]);x.stroke();x.setLineDash([]);
+ const dot=(P,col,r)=>{x.beginPath();x.arc(P[0],P[1],r/k,0,7);x.fillStyle=col;x.fill();x.lineWidth=5/k;x.strokeStyle='#fff';x.stroke()};dot(TW,RE,17);if(p>.95){dot(AU,GO,20);x.beginPath();x.arc(AU[0],AU[1],(30+(t*90%70))/k,0,7);x.strokeStyle=GO;x.lineWidth=6/k;x.stroke()}x.restore();
+ const g=x.createLinearGradient(0,880,0,1010);g.addColorStop(0,'rgba(18,40,30,0)');g.addColorStop(1,'#12281e');x.fillStyle=g;x.fillRect(0,880,W,400);
+ tag();if(t<1.0)T('台灣',W/2+(TW[0]-F[0])*k-20,660+(TW[1]-F[1])*k+58,46);if(t>1.1)T('澳洲電力公司',W/2,330,108,IN,{s:bk((t-1.1)/.22)});flash(t);cap(t,[[.12,'海外有人要'],[1.15,'架空線路用'],[1.95,'正在招標！',GO]])};
+// 2 四樣東西
+const flat=(X,Y,R)=>{x.beginPath();x.arc(X,Y,R,0,Math.PI*2);x.closePath();x.moveTo(X+R*.46,Y);x.arc(X,Y,R*.46,0,Math.PI*2,true);x.closePath();x.fillStyle=metal(X-R,2*R);x.fill('evenodd');x.lineWidth=5;x.strokeStyle='#05090c';x.stroke()};
+const nutTop=(X,Y,R,a)=>{x.beginPath();for(let k=0;k<6;k++){const q=a+k*Math.PI/3;x[k?'lineTo':'moveTo'](X+Math.cos(q)*R,Y+Math.sin(q)*R)}x.closePath();x.moveTo(X+R*.5,Y);x.arc(X,Y,R*.5,0,7,true);x.fillStyle=metal(X-R,2*R);x.fill('evenodd');x.lineWidth=5;x.strokeStyle='#05090c';x.stroke();x.beginPath();x.arc(X,Y,R*.62,0,7);x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.35)';x.stroke()};
+const coach=(X,Y)=>{x.save();x.beginPath();x.rect(X-60,Y-120,120,212);x.clip();rod(X,Y-62,22,150,0,26);x.restore();x.beginPath();x.moveTo(X-22,Y+86);x.lineTo(X,Y+124);x.lineTo(X+22,Y+86);x.closePath();x.fillStyle=metal(X-22,44);x.fill();hexS(X,Y-112,52,50,.25)};
+const s2=t=>{grid(t);tag();T('4 樣一起找',W/2,250,104,IN,{s:bk(t/.2)});
+ [['六角螺栓',(X,Y)=>{rod(X,Y-52,24,160,t*20,24);hexS(X,Y-104,56,54,.25+t)}],['螺帽',(X,Y)=>nutTop(X,Y,92,t*.8)],['墊圈',(X,Y)=>flat(X,Y,90)],['木牙螺栓',(X,Y)=>coach(X,Y)]].forEach(([n,d],i)=>{const u=t-.15-i*.42;if(u<0)return;const X=190+(i%2)*340,Y=490+(i>1)*385,s=bk(u/.24);x.save();x.translate(X,Y);x.scale(s,s);RR(-155,-160,310,350,26,'#173427',GO,5);d(0,-20);T(n,0,146,54,i%2?GO:IN);x.restore();if(u<.5)spark(X,Y,u,12,360)});
+ cap(t,[[2.05,'電線桿上用的',GO]],1180)};
+// 3 截止日
+const s3=t=>{grid(t);tag();const n=t<.5?Math.max(1,Math.floor(mix(31,1,t/.5))):1,b=t>.5?bk((t-.5)/.25):.8;x.save();x.translate(W/2,560);x.scale(mix(.9,1,b),mix(.9,1,b));RR(-250,-260,500,520,34,IN);RR(-250,-260,500,130,34,RE);x.fillStyle=RE;x.fillRect(-250,-190,500,60);T('2027 年 2 月',0,-194,58,'#fff',{st:0});T(String(n),0,70,340,'#16200f',{st:0});for(const X of[-140,140])RR(X-14,-300,28,80,14,'#7c8a83');x.restore();sticker('截止',560,820,RE,t-.55,-.14,74);spark(W/2,560,t-.5,30,700);cap(t,[[.1,'還有 39 天'],[1.1,'來得及準備',GO]])};
+// 4 怎麼投
+const s4=t=>{x.fillStyle='#0f3d29';x.fillRect(0,0,W,H);tag();T('用英文就能投',W/2,262,100,'#ffd84d',{s:bk(t/.2)});x.save();x.translate(W/2,640);x.rotate(-.015);RR(-280,-270,560,560,26,IN);
+ ['先註冊供應商','看規格和數量','送出報價'].forEach((s,i)=>{const a=eo((t-.3-i*.5)/.2),Y=-165+i*180;x.globalAlpha=a;RR(-240,Y-46,92,92,46,i===2?RE:'#1f9a63');T(String(i+1),-194,Y+2,60,'#fff',{st:0});T(s,-122,Y,62,'#16200f',{st:0,al:'left',max:380});x.globalAlpha=1});x.restore();cap(t,[[.1,'三步'],[1.75,'公告在首頁連結',GR]])};
+SC=[[0,s0],[1.5,s1],[4.15,s2],[7.0,s3],[9.1,s4],[11.9,t=>{endcard(t,['六角螺栓這張單','你家做得到嗎？'],'留言：做得到／差一點');flash(t)}]];window.LEN=15;window.HITS=[[.62,.9],[1.5,.8],[4.3,.45],[4.72,.45],[5.14,.45],[5.56,.45],[7.5,.9],[9.4,.4],[9.9,.4],[10.4,.5],[11.9,.7]];
+</script>
