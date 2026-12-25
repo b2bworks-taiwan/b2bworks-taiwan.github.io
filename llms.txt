@@ -7,6 +7,7 @@
 - [單庫：每張單的截止日、已確認與還不知道的事](https://b2bworks-taiwan.github.io/tracker.html)
 - [For overseas buyers (English)](https://b2bworks-taiwan.github.io/en.html)
 - [歐盟標案，台灣螺絲廠能投嗎？](https://b2bworks-taiwan.github.io/a/eu-tender-taiwan-fasteners.html): 可以送標；公告標 GPA yes 且買方不是鐵路公司，台灣廠才有平等待遇。2026-12-24 核對 9 張螺絲採購：3 張有保障、4 張要先問買方、1 張要 100% 當地製、1 張沒寫限制
+- [10.9 級螺栓可以鍍鋅嗎？](https://b2bworks-taiwan.github.io/a/zinc-coating-10-9-bolts.html): 可以。電鍍看 ISO 4042、熱浸看 ISO 10684、鋅片看 ISO 10683；10.9 級 M27 以上不可以用 530–560°C 高溫浴。以法國港口 3,120 組螺栓的公開採購對照，附英法文詢問信
 - [文章目錄](https://b2bworks-taiwan.github.io/a/index.html)
 - [每日影片：YouTube 螺絲雷達](https://www.youtube.com/@boltradartw)
 - [主平台](https://b2bworks.ai)
