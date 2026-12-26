@@ -1,0 +1,31 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="lib.js"></script><script src="hero.js"></script><script>
+const ZN=[214,222,232],SKY='#0b2a4a',Y='#ffd84d';
+const back=(g)=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#0b2a4a');b.addColorStop(.62,'#14507c');b.addColorStop(1,'#071a2e');x.fillStyle=b;x.fillRect(0,0,W,H)};
+// 船塢地板＋墊塊
+const floor=()=>{RR(-20,1010,760,300,4,'#3a4750','#05090c',7);x.fillStyle='rgba(255,255,255,.14)';x.fillRect(0,1018,720,9)};
+const block=(X,Yy,w,h,sq=0)=>{RR(X-w/2,Yy+sq,w,h-sq,8,metal(X-w/2,w),'#05090c',7);RR(X-w/2-8,Yy-30+sq,w+16,34,6,'#b9834a','#1a0f06',6);for(const k of[-1,1])hexS(X+k*w*.3,Yy+h*.42+sq*.5,17,20,.3,[255,120,60])};
+const ship=(Yy,g)=>{x.save();x.translate(360,Yy);
+ x.beginPath();x.moveTo(-420,-520);x.lineTo(420,-520);x.lineTo(420,-190);x.quadraticCurveTo(330,-20,150,0);x.lineTo(-150,0);x.quadraticCurveTo(-330,-20,-420,-190);x.closePath();x.fillStyle='#c22d2d';x.fill();x.lineWidth=11;x.strokeStyle='#05090c';x.stroke();
+ x.save();x.clip();x.fillStyle='#18242e';x.fillRect(-430,-530,860,230);x.fillStyle='#f7f1e5';x.fillRect(-430,-306,860,18);x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=4;for(const k of[-230,-90,90,230]){x.beginPath();x.moveTo(k,-520);x.lineTo(k*.7,0);x.stroke()}x.fillStyle='rgba(255,255,255,.12)';x.fillRect(-400,-520,70,520);x.restore();x.restore()};
+const pick=(X,l,s,col,sc=1)=>{x.save();x.translate(X,1128);x.scale(sc,sc);RR(-150,-70,300,140,26,'#071a2e',col,8);T(l,-88,2,92,col);T(s,48,2,70,'#fff',{max:170});x.restore()};
+const src=s=>T(s,W/2,1236,25,'#b8cbdc',{st:0});
+const s0=(t,g)=>{back(g);const b=Math.sin(t*5)*5;ship(800+b,g);floor();block(170,840,150,176,Math.max(0,b));block(550,840,150,176,Math.max(0,b));
+ hero(360,870,.86,g,'shock',0);x.fillStyle='#fff';
+ T('一整艘船',W/2,120,120,IN);T('壓在這種螺栓上？',W/2,250,88,Y,{s:1+.02*Math.sin(t*20)});
+ pick(185,'A','8.8',IN,1+.03*Math.sin(t*8));pick(535,'B','10.9',GO,1+.03*Math.sin(t*8+2));if(t<.0)return;src('示意圖・數字是螺栓的強度等級')};
+const s1=(t,g)=>{back(g);ship(800+Math.sin(t*9)*6,g);floor();block(170,840,150,176);block(550,840,150,176);const k=Math.max(1,3-Math.floor(t/.6));hero(360,870,.86,g,'think',Math.sin(t*8));
+ T('法國港口選哪個？',W/2,130,92,IN);T(String(k),W/2,270,190,RE,{s:mix(1.35,1,eo((t%.6)/.25))});const a=Math.floor(t/.3)%2;pick(185,'A','8.8',IN,a?1:1.12);pick(535,'B','10.9',GO,a?1.12:1);src('示意圖・數字是螺栓的強度等級')};
+// 第一個答案：B 10.9，3,120 組
+const s2=(t,g)=>{grid(g);T('B！10.9 級',W/2,130,136,GO,{s:bk(t/.2),r:-.03});
+ if(t>.3){const n=Math.round(3120*eo((t-.3)/.7));T(n.toLocaleString('en-US'),W/2,300,190,Y);T('組',W/2,418,62,'#fff')}
+ const row=(i,m,q,s,u)=>{if(u<0)return;const a=bk(u/.24),Yy=590+i*215;x.save();x.translate(W/2,Yy);x.scale(a,a);RR(-310,-92,620,184,26,'#173427',GO,6);x.save();x.translate(-232,14);x.scale(s,s);rod(0,-34,30,100,0,24);hexS(0,-86,62,56,.3,ZN);x.restore();T(m,-60,-6,64,'#fff',{max:230});T(q,190,-6,74,Y,{max:200});x.restore()};
+ row(0,'M30×80','1,872',.92,t-1.3);row(1,'M18×80','1,248',.62,t-1.75);
+ hero(140,1010,.72,g,'calm',1);if(t>2.4){sticker('1/25 截止',470,990,RE,t-2.4,-.06,64)}src('法國 盧昂港・歐盟公告 883459-2026');flash(t)};
+// 第二個答案：標題只寫鋼材
+const s3=(t,g)=>{x.fillStyle='#2a0f3f';x.fillRect(0,0,W,H);T('標題沒寫螺栓',W/2,125,108,Y,{s:bk(t/.18)});T('只寫「鋼材」',W/2,250,96,'#fff',{s:bk((t-.12)/.18)});
+ x.save();x.translate(W/2,600);x.rotate(-.02);RR(-290,-255,580,520,22,IN,'#000',8);RR(-290,-255,580,96,22,'#1b3f8f');x.fillStyle='#1b3f8f';x.fillRect(-290,-200,580,42);T('標題：Steel 鋼材',0,-206,54,'#fff',{st:0});
+ [['第 1 項','鋼板'],['第 2 項','螺栓 3,120 組'],['第 3 項','其他']].forEach(([a,b],i)=>{const on=i==1,Yy=-88+i*118;if(on){const p=1+.02*Math.sin(t*16);x.save();x.translate(0,Yy);x.scale(p,p);RR(-270,-52,540,104,18,GO,'#000',7);T(a,-196,2,38,'#16200f',{st:0});T(b,66,2,60,'#16200f',{st:0,max:370});x.restore()}else{RR(-262,Yy-34,150,68,10,'#d8d2c4');RR(-90,Yy-14,300-i*30,28,10,'#d8d2c4')}});x.restore();
+ T('可以只投這一項',W/2,925,84,GR,{s:bk((t-.4)/.2)});
+ hero(118,1065,.7,g,'shock',1);RR(218,1030,466,92,46,GO,'#000',7);T('點頭像，首頁有連結',451,1078,44,'#16200f',{st:0});src('歐盟公告 883459-2026，2026/12/26 查');flash(t,.1)};
+SC=[[0,s0],[3.2,s1],[5.0,s2],[9.6,s3]];window.LEN=12;window.HITS=[[5.0,1],[6.3,.35],[6.75,.35],[7.4,.5],[9.6,.75]];window.STOP=9.3;
+</script>
