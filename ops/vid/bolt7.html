@@ -1,0 +1,41 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="lib.js"></script><script src="hero.js"></script><script>
+// 電蝕（galvanic corrosion）面積比：A 不鏽鋼螺絲鎖鐵板／B 鐵螺絲鎖不鏽鋼板，淋雨後哪顆螺絲爛掉
+const Y='#ffd84d',FE=[122,112,106],SS=[220,232,242],RU=[176,82,28],AX=182,BX=538,PY=640;
+const bg=(g,sun=0)=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#0b3a4a');b.addColorStop(.55,'#14606b');b.addColorStop(1,'#06222c');x.fillStyle=b;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(0,0,0,.16)';for(let i=-1;i<9;i++){x.beginPath();x.moveTo(i*96,H);x.lineTo(i*96+48,H);x.lineTo(360+(i*96+24-360)*.45,400);x.closePath();x.fill()}
+ x.lineCap='round';for(let i=0;i<46;i++){const X=rnd(i)*760-20,yy=((rnd(i+60)+g*(1.1+rnd(i+9)*.7))%1)*1380-60;x.beginPath();x.moveTo(X,yy);x.lineTo(X-9,yy+44);x.lineWidth=4;x.strokeStyle='rgba(170,230,255,.38)';x.stroke()}};
+const mx3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)|0);
+// 板子：金屬大片，鎖在中間
+const plate=(X,c,rust=0)=>{const w=310,g=x.createLinearGradient(X-w/2,PY,X+w/2,PY+64);[[0,.62],[.3,1.02],[.55,.8],[.8,1.05],[1,.66]].forEach(([p,k])=>g.addColorStop(p,`rgb(${c.map(v=>Math.min(255,v*k)|0)})`));RR(X-w/2,PY,w,66,8,g,'#05090c',6);
+ x.save();x.beginPath();x.roundRect(X-w/2,PY,w,66,8);x.clip();if(rust)for(let i=0;i<16;i++){x.beginPath();x.ellipse(X-w/2+rnd(i+3)*w,PY+rnd(i+30)*66,8+rnd(i+7)*17,5+rnd(i+11)*8,0,0,7);x.fillStyle=`rgba(168,84,34,${.55*rust})`;x.fill()}x.fillStyle='rgba(255,255,255,.28)';x.fillRect(X-w/2,PY+7,w,7);x.restore()};
+// 螺絲：頭在上，rot=爛的程度 0–1（變細、缺角、鏽色）
+const bolt=(X,c,rot=0,Y0=PY,s=1)=>{x.save();x.translate(X,Y0);x.scale(s,s);const col=mx3(c,RU,Math.min(1,rot*1.6)),R=40*(1-.52*rot),hh=80*(1-.38*rot),HR=88*(1-.25*rot);
+ rod(0,0,R,230*(1-.2*rot),0,28);if(rot>0){x.save();x.globalAlpha=Math.min(.86,rot*1.7);x.fillStyle='#a34a14';x.fillRect(-R,0,2*R,230*(1-.2*rot));x.restore()}
+ hexS(0,-hh,HR,hh,.3,col);
+ if(rot>.05)for(let i=0;i<30;i++){const hd=i<15,a=rnd(i+2)*2-1,px=a*(hd?HR*.92:R*.95),py=hd?-hh+rnd(i+20)*hh:rnd(i+20)*180,r=(4+rnd(i+50)*13)*rot;x.beginPath();x.ellipse(px,py,r*1.25,r,0,0,7);x.fillStyle=i%3?'#5e2207':'#e8842f';x.fill()}
+ x.restore()};
+const drip=(X,q)=>{for(let i=0;i<5;i++){const dx=(i-2)*34+rnd(i)*10,l=q*(60+rnd(i+4)*95);x.beginPath();x.moveTo(X+dx,PY+66);x.lineTo(X+dx,PY+66+l);x.lineWidth=11;x.lineCap='round';x.strokeStyle='#c4611c';x.stroke()}};
+const lab=(X,l,a,b,col,sc=1)=>{T(l,X,936,104,col,{s:sc});RR(X-160,992,320,58,28,'#000',col,4);T(a,X,1022,37,'#fff',{st:0})};
+const src=s=>T(s,W/2,1240,25,'#bfe6ee',{st:0});
+const pair=(ra,rb,pa=0)=>{plate(AX,FE,pa);bolt(AX,SS,ra);plate(BX,SS,0);bolt(BX,FE,rb)};
+const s0=(t,g)=>{bg(g);T('同樣兩種金屬',W/2,118,88,IN);T('只有一顆爛成這樣？',W/2,232,74,Y,{s:1+.02*Math.sin(t*20)});
+ // 爛掉的那顆，先給看
+ RR(236,290,248,232,26,'#04161d',RE,8);bolt(360,FE,.92,372,.74);hero(118,440,.72,g,'shock',1);T('?',606,412,190,RE,{s:1+.06*Math.sin(t*9)});
+ pair(0,0);lab(AX,'A','不鏽鋼螺絲＋鐵板','',IN,1+.03*Math.sin(t*8));lab(BX,'B','鐵螺絲＋不鏽鋼板','',GO,1+.03*Math.sin(t*8+2));cap(t,[[-1,'天天淋雨'],[1.4,'猜 A 還是 B',GO]],1150)};
+const s1=(t,g)=>{bg(g*1.5);const k=Math.max(1,3-Math.floor(t/.66));T(String(k),W/2,200,225,RE,{s:mix(1.35,1,eo((t%.66)/.25))});
+ const q=cl(t/2);pair(0,q*.25,q*.5);hero(W/2,480,.8,g,'think',t>1.1?1:Math.sin(t*9));lab(AX,'A','不鏽鋼螺絲＋鐵板','',IN);lab(BX,'B','鐵螺絲＋不鏽鋼板','',GO);cap(t,[[0,'雨一直下…']],1150);src('動畫示意')};
+const s2=(t,g)=>{bg(g);T('B 爛掉！',W/2,142,150,RE,{s:bk(t/.2),r:-.04});if(t>.7)T('A 的螺絲幾乎沒事',W/2,276,74,Y,{s:bk((t-.7)/.2)});
+ const r=mix(.35,.95,eo(t/1.1));plate(AX,FE,.6);bolt(AX,SS,0);drip(BX,eo(t/2.2));plate(BX,SS,0);bolt(BX,FE,r);spark(BX,PY-40,t,40,760,['#e8842f','#a34a14','#fff']);
+ hero(W/2,484,.8,g,'shock',1);lab(AX,'A','螺絲還亮亮的','',IN);lab(BX,'B','螺絲快斷了','',RE);cap(t,[[.1,'鎖在不鏽鋼上'],[1.6,'反而爛更快',GO],[3.2,'誰害的？']],1150);src('動畫示意');flash(t)};
+// 第二個答案：旁邊那片大不鏽鋼在搶
+const s3=(t,g)=>{x.fillStyle='#1c0b2e';x.fillRect(0,0,W,H);T('兇手是不鏽鋼板',W/2,124,94,Y,{s:bk(t/.18)});T('板子越大，螺絲爛越快',W/2,240,66,'#fff',{s:bk((t-.2)/.18)});
+ const z=mix(1.3,1,eo(t/.3));x.save();x.beginPath();x.roundRect(40,320,640,480,30);x.clip();x.fillStyle='#0d2f3d';x.fillRect(40,320,640,480);x.translate(360,560);x.scale(z,z);x.translate(-360,-560);
+ // 大片不鏽鋼（俯視）＋中間小鐵螺絲，電流從螺絲往外
+ const m=x.createLinearGradient(40,320,680,800);[[0,'#9fb0bd'],[.3,'#eaf2f8'],[.55,'#b6c5d0'],[.8,'#f3f8fb'],[1,'#93a5b3']].forEach(v=>m.addColorStop(...v));x.fillStyle=m;x.fillRect(40,320,640,480);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6+.2,q=((g*1.1+(i%2)*.5)%1),r0=92,r1=268,r=mix(r0,r1,q),X=360+Math.cos(a)*r,YY=560+Math.sin(a)*r*.74;x.beginPath();x.moveTo(360+Math.cos(a)*r0,560+Math.sin(a)*r0*.74);x.lineTo(X,YY);x.lineWidth=12;x.lineCap='round';x.strokeStyle='#ff5a1f';x.stroke();x.beginPath();x.arc(X,YY,17,0,7);x.fillStyle='#ffd84d';x.fill();x.lineWidth=5;x.strokeStyle='#5e1f05';x.stroke()}
+ const R=78*(1-.18*cl(t/2));x.beginPath();for(let k=0;k<18;k++){const a=k*Math.PI/9,rr=R*(1-.13*rnd(k+3)*cl(t+.4));x[k?'lineTo':'moveTo'](360+Math.cos(a)*rr,560+Math.sin(a)*rr)}x.closePath();x.fillStyle='#a34a14';x.fill();x.lineWidth=9;x.strokeStyle='#3c1503';x.stroke();T('鐵',360,563,70,'#fff',{sc:'#3c1503'});
+ T('不鏽鋼',152,366,56,'#0d2430',{st:0});x.restore();RR(40,320,640,480,30,null,Y,10);
+ T('螺絲要比板子更耐鏽',W/2,876,70,GR,{s:bk((t-.45)/.2)});
+ hero(118,1046,.7,g,'shock',1);RR(218,984,466,92,46,GO,'#000',7);T('點頭像，首頁有連結',451,1032,44,'#16200f',{st:0});T('海外在買的螺絲單，也在首頁',451,1114,33,'#fff',{st:0});T('動畫示意・要常碰到水才會這樣',W/2,1240,25,'#d9c9ee',{st:0});flash(t,.1)};
+SC=[[0,s0],[3.2,s1],[5.2,s2],[9.8,s3]];window.LEN=12.2;window.HITS=[[5.2,1],[6.8,.35],[9.8,.75]];window.STOP=9.5;
+</script>

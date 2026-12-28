@@ -1,0 +1,43 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="lib.js"></script><script src="hero.js"></script><script>
+// 疲勞與預緊力：A 鎖緊／B 沒鎖緊，機器一直拉，哪顆先斷
+const Y='#ffd84d',ZN=[206,214,226],AX=182,BX=538,PY=640;
+const bg=(g,sh=0)=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#13224d');b.addColorStop(.6,'#1f3a7a');b.addColorStop(1,'#0b1432');x.fillStyle=b;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(255,255,255,.06)';x.lineWidth=2;for(let i=0;i<13;i++){x.beginPath();x.moveTo(i*60,0);x.lineTo(i*60,H);x.stroke()}for(let i=0;i<22;i++){x.beginPath();x.moveTo(0,i*60);x.lineTo(W,i*60);x.stroke()}
+ // 上下警示條
+ for(const y of[1196,0]){x.save();x.beginPath();x.rect(0,y?1256:0,W,24);x.clip();x.fillStyle='#ffc41f';x.fillRect(0,y?1256:0,W,24);x.fillStyle='#10131f';for(let i=-2;i<22;i++){const X=i*46+((g*40)%46);x.beginPath();x.moveTo(X,(y?1256:0)+24);x.lineTo(X+20,y?1256:0);x.lineTo(X+42,y?1256:0);x.lineTo(X+22,(y?1256:0)+24);x.closePath();x.fill()}x.restore()}};
+const slab=(X,y,c1)=>{const w=300,g=x.createLinearGradient(X-w/2,0,X+w/2,0);[[0,.6],[.3,1.05],[.55,.78],[.82,1.02],[1,.64]].forEach(([p,k])=>g.addColorStop(p,`rgb(${c1.map(v=>Math.min(255,v*k)|0)})`));RR(X-w/2,y,w,62,8,g,'#05090c',6);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(X-w/2+6,y+8,w-12,7)};
+const arrow=(X,y,d,k,c)=>{x.save();x.translate(X,y);x.scale(k,k*d);x.beginPath();x.moveTo(-13,0);x.lineTo(-13,-34);x.lineTo(-32,-34);x.lineTo(0,-70);x.lineTo(32,-34);x.lineTo(13,-34);x.lineTo(13,0);x.closePath();x.fillStyle=c;x.fill();x.lineWidth=7;x.strokeStyle='#05090c';x.lineJoin='round';x.stroke();x.restore()};
+// 接頭：gap＝兩片板子分開多少；brk>0＝斷開
+const joint=(X,gap,o={})=>{const g2=gap/2,top=PY-g2,bot=PY+62+g2;const hot=o.hot||0,col=ZN.map((v,i)=>mix(v,[255,70,40][i],hot)|0);
+ // 桿
+ if(!o.brk){rod(X,top-6,34,bot+62-top+34,0,24);if(hot){x.fillStyle=`rgba(255,60,30,${hot*.45})`;x.fillRect(X-34,top,68,bot+62-top)}}
+ slab(X,top,[118,134,158]);slab(X,bot,[96,112,138]);
+ if(!o.brk&&gap>2){rod(X,top+62,34,gap+2,0,24);x.fillStyle=`rgba(255,60,30,${.25+hot*.5})`;x.fillRect(X-34,top+62,68,gap+2)}
+ if(o.brk){const u=o.brk;rod(X,bot-26,34,88,0,24);x.beginPath();x.moveTo(X-34,bot-24);for(let i=0;i<=8;i++)x.lineTo(X-34+i*8.5,bot-24-(i%2?20:6)-rnd(i)*9);x.lineTo(X+34,bot-24);x.closePath();x.fillStyle='#c8ced6';x.fill();x.lineWidth=5;x.strokeStyle='#05090c';x.stroke();
+  x.save();x.translate(X+u*70,top-u*1050+u*u*760);x.rotate(u*6);hexS(0,-70,82,70,.3,ZN);rod(0,0,32,46,0,22);x.restore()}
+ else{hexS(X,top-70-(o.lift||0),82,70,.3,col)}
+ hexS(X,bot+62+(o.lift||0),76,58,.7,ZN)};
+const lab=(X,l,a,col,sc=1)=>{T(l,X,948,104,col,{s:sc});RR(X-128,1002,256,58,28,'#000',col,4);T(a,X,1032,38,'#fff',{st:0})};
+const src=s=>T(s,W/2,1226,25,'#c9d7ff',{st:0});
+const pull=(t,f=5)=>Math.max(0,Math.sin(t*Math.PI*2*f*.5));
+const s0=(t,g)=>{bg(g);T('同一款螺絲',W/2,112,92,IN);T('有一顆自己斷了？',W/2,228,82,Y,{s:1+.02*Math.sin(t*20)});
+ // 斷掉的樣子，先給看
+ RR(236,292,248,222,26,'#070d24',RE,8);x.save();x.beginPath();x.roundRect(240,296,240,214,22);x.clip();const w=Math.sin(t*9)*3;hexS(330,322,58,48,.3,ZN);rod(330,370,25,46,0,20);x.save();x.translate(392+w,446);x.rotate(.5);rod(0,-22,25,92,0,20);x.beginPath();x.moveTo(-25,-20);for(let i=0;i<=6;i++)x.lineTo(-25+i*8.4,-20-(i%2?16:4));x.lineTo(25,-20);x.closePath();x.fillStyle='#dfe5ea';x.fill();x.lineWidth=4;x.strokeStyle='#05090c';x.stroke();x.restore();x.restore();
+ hero(118,436,.7,g,'shock',1);T('?',606,406,190,RE,{s:1+.06*Math.sin(t*9)});
+ const p=pull(t,3);joint(AX,0);joint(BX,14*p,{lift:0});lab(AX,'A','鎖很緊',IN,1+.03*Math.sin(t*8));lab(BX,'B','沒鎖緊',GO,1+.03*Math.sin(t*8+2));cap(t,[[-1,'機器一直拉它'],[1.4,'猜哪顆先斷',GO]],1144)};
+const s1=(t,g)=>{const p=pull(t,5);bg(g);const k=Math.max(1,3-Math.floor(t/.66));T(String(k),W/2,196,215,RE,{s:mix(1.35,1,eo((t%.66)/.25))});
+ joint(AX,0);joint(BX,30*p,{hot:cl(t/2)*p});for(const X of[AX,BX]){arrow(X-112,PY-26,1,.7+.4*p,'#ff8a3d');arrow(X+112,PY-26,1,.7+.4*p,'#ff8a3d')}
+ hero(W/2,452,.76,g,'think',t>1.1?1:Math.sin(t*9));lab(AX,'A','鎖很緊',IN);lab(BX,'B','沒鎖緊',GO);cap(t,[[0,'拉一下、放一下…']],1144);src('動畫示意')};
+const s2=(t,g)=>{bg(g);T('B 斷了！',W/2,142,150,RE,{s:bk(t/.2),r:-.04});if(t>.7)T('沒鎖緊的那顆',W/2,274,80,Y,{s:bk((t-.7)/.2)});
+ joint(AX,0);joint(BX,mix(30,54,eo(t/.4)),{brk:Math.max(.001,t)});spark(BX,PY-20,t,46,820);hero(W/2,464,.76,g,'shock',1);
+ lab(AX,'A','還好好的',IN);lab(BX,'B','斷了',RE);cap(t,[[.1,'它明明比較輕鬆'],[1.6,'A 被拉得更緊',GO],[3.2,'為什麼沒事？']],1144);src('動畫示意');flash(t)};
+// 第二個答案：鎖緊的有板子分擔，鬆的自己扛
+const s3=(t,g)=>{x.fillStyle='#2a1204';x.fillRect(0,0,W,H);T('鎖緊，板子幫忙扛',W/2,122,86,Y,{s:bk(t/.18)});T('沒鎖緊，它自己扛全部',W/2,238,68,'#fff',{s:bk((t-.2)/.18)});
+ const z=mix(1.25,1,eo(t/.3)),p=pull(t,4);x.save();x.beginPath();x.roundRect(40,316,640,484,30);x.clip();x.fillStyle='#173066';x.fillRect(40,316,640,484);x.fillStyle='#4d1420';x.fillRect(360,316,320,484);x.translate(360,560);x.scale(z,z);x.translate(-360,-560);
+ T('螺絲每次多扛',W/2,364,46,'#fff',{});
+ const bar=(X,v,c,s)=>{const h=300*v*(.86+.14*p)*eo(t/.4);RR(X-74,752-300,148,300,14,'rgba(0,0,0,.35)','rgba(255,255,255,.35)',4);RR(X-74,752-h,148,h,14,c,'#05090c',6);T(s,X,v==1?540:752-h-42,64,'#fff')};bar(200,.18,GR,'一點點');bar(520,1,RE,'全部');
+ x.restore();RR(40,316,640,484,30,null,Y,10);RR(168,774,64,64,32,'#000',IN,4);T('A',200,808,48,IN,{st:0});RR(488,774,64,64,32,'#000',RE,4);T('B',520,808,48,RE,{st:0});
+ T('照規定的扭力鎖',W/2,898,76,GR,{s:bk((t-.45)/.2)});
+ hero(118,1054,.7,g,'shock',1);RR(218,992,466,92,46,GO,'#000',7);T('點頭像，首頁有連結',451,1040,44,'#16200f',{st:0});T('海外在買的螺絲單，也在首頁',451,1122,33,'#fff',{st:0});T('示意圖，不是實測比例・鎖過頭也會斷',W/2,1226,25,'#f0d9c4',{st:0});flash(t,.1)};
+SC=[[0,s0],[3.2,s1],[5.2,s2],[9.8,s3]];window.LEN=12.2;window.HITS=[[5.2,1],[6.8,.35],[9.8,.75]];window.STOP=9.5;
+</script>
