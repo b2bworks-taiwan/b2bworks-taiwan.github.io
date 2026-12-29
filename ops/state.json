@@ -409,7 +409,7 @@
    "order": null,
    "sec": 12.4,
    "publish": "排程 2026-12-30 22:30",
-   "music": "Retro",
+   "music": "Statement",
    "tags": 8,
    "lang": "中文（台灣）",
    "file": "ops/boltradar_oil_torque_1230.mp4",
@@ -431,7 +431,7 @@
     "https://www.pumpsandsystems.com/importance-using-thread-lubricants-bolted-connections"
    ],
    "note": "照檢討只做螺絲會壞的怪現象、標案只放片尾；只改一件事＝兩顆出的力一樣，差別只有抹油",
-   "music_check": "10:15 看到「編輯的影片正在處理中」，停在約 9.5 秒；處理完的波形未檢查"
+   "music_check": "15:0x 重開編輯器看到 Retro 開頭約 0.85 秒沒聲音，蓋上 Statement（停在約 9.7 秒，揭曉前留約 0.3 秒安靜），看到「編輯的影片正在處理中」"
   }
  ],
  "next_line": "這顆螺絲",
@@ -870,6 +870,10 @@
   {
    "d": "2026-12-29",
    "t": "Retro"
+  },
+  {
+   "d": "2026-12-29",
+   "t": "Statement"
   }
  ],
  "queue": [
@@ -891,7 +895,7 @@
   },
   {
    "add": "2026-12-29",
-   "do": "TpfSfAN4QbY（12/30 22:30）重開編輯器看波形：0 秒有聲音、約 9.5 秒停"
+   "do": "TpfSfAN4QbY（12/30 22:30）換歌後再看一次波形：0 秒有聲音"
   }
  ],
  "log": [
