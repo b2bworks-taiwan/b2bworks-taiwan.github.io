@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="lib.js"></script><script src="hero.js"></script><script>
+// 低溫變脆：兩顆都冰過，A 鐵／B 不鏽鋼，同一把鐵鎚敲一下哪顆碎
+const Y='#ffd84d',FE=[150,160,176],SS=[222,230,238],AX=182,BX=538,PY=700,ICE='#bfefff';
+const bg=g=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#0b2a5c');b.addColorStop(.6,'#1c6aa8');b.addColorStop(1,'#0a2448');x.fillStyle=b;x.fillRect(0,0,W,H);
+ for(let i=0;i<46;i++){const v=40+rnd(i)*90,X=(rnd(i+20)*760+Math.sin(g+i)*18)%760-20,yy=(rnd(i+60)*900+g*v)%900;x.globalAlpha=.25+.5*rnd(i+5);x.beginPath();x.arc(X,yy,3+rnd(i+8)*6,0,7);x.fillStyle='#fff';x.fill()}x.globalAlpha=1;
+ x.fillStyle='#dff4ff';x.beginPath();x.moveTo(0,900);x.quadraticCurveTo(180,872,360,892);x.quadraticCurveTo(560,912,720,880);x.lineTo(720,H);x.lineTo(0,H);x.fill();x.fillStyle='#a9d8ef';x.fillRect(0,960,W,H-960)};
+const hammer=(X,y,a)=>{x.save();x.translate(X,y);x.rotate(a);x.lineJoin='round';RR(-15,-12,150,24,10,'#b9763a','#05090c',7);RR(-62,-46,64,92,12,'#ff8a3d','#05090c',8);x.fillStyle='rgba(255,255,255,.4)';x.fillRect(-52,-38,12,74);x.restore()};
+const block=X=>{RR(X-120,830,240,64,12,'#33475c','#05090c',7);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(X-110,838,220,9)};
+const ice=(X,y,w,h)=>{x.globalAlpha=.42;RR(X-w/2,y,w,h,18,'#d8f6ff','#fff',5);x.globalAlpha=1;for(let i=0;i<4;i++){const q=X-w/2+16+i*(w-32)/3;x.beginPath();x.moveTo(q-11,y+h-4);x.lineTo(q,y+h+20+rnd(i)*18);x.lineTo(q+11,y+h-4);x.fillStyle='#e8fbff';x.fill()}};
+const bolt=(X,c,o={})=>{block(X);
+ if(o.brk){const u=o.brk;rod(X,770,30,62,0,24);x.beginPath();x.moveTo(X-30,772);for(let i=0;i<=6;i++)x.lineTo(X-30+i*10,(i%2?742:762)-rnd(i)*8);x.lineTo(X+30,772);x.closePath();x.fillStyle='#eef3f6';x.fill();x.lineWidth=5;x.strokeStyle='#05090c';x.stroke();
+  for(let i=0;i<9;i++){const an=-2.7+i*.27,v=420+rnd(i)*380,X1=X+Math.cos(an)*v*u,Y1=700+Math.sin(an)*v*u+900*u*u;if(Y1<900){x.save();x.translate(X1,Y1);x.rotate(u*8+i);x.beginPath();x.moveTo(-18,-12);x.lineTo(16,-16);x.lineTo(20,12);x.lineTo(-8,18);x.closePath();x.fillStyle=`rgb(${c})`;x.fill();x.lineWidth=5;x.strokeStyle='#05090c';x.stroke();x.restore()}}
+  x.save();x.translate(X-u*90,590-u*900+u*u*1300);x.rotate(-u*4);if(590-u*900+u*u*1300<860)hexS(0,-30,70,60,.3,c);x.restore()}
+ else{const b=o.bend||0;x.save();x.translate(X,830);x.rotate(b);x.translate(-X,-830);rod(X,640,30,192,0,24);hexS(X,580,72,64,.3,c);if(o.ice!==0)ice(X,566,174,150);x.restore()}};
+const lab=(X,l,a,col,sc=1)=>{T(l,X,972,104,col,{s:sc});RR(X-128,1024,256,58,28,'#000',col,4);T(a,X,1054,38,'#fff',{st:0})};
+const src=s=>T(s,W/2,1232,25,'#fff',{st:5});
+const s0=(t,g)=>{bg(g);T('沒生鏽、沒鎖過頭',W/2,108,76,IN);T('敲一下就碎？',W/2,222,104,Y,{s:1+.02*Math.sin(t*20)});
+ RR(236,296,248,228,26,'#061a38',RE,8);x.save();x.beginPath();x.roundRect(240,300,240,220,22);x.clip();rod(330,430,24,100,0,20);x.beginPath();x.moveTo(306,434);for(let i=0;i<=6;i++)x.lineTo(306+i*8,i%2?410:428);x.lineTo(354,434);x.closePath();x.fillStyle='#eef3f6';x.fill();x.lineWidth=4;x.strokeStyle='#05090c';x.stroke();x.save();x.translate(400+Math.sin(t*9)*3,362);x.rotate(.5);hexS(0,-22,50,44,.3,FE);x.restore();for(let i=0;i<6;i++){x.save();x.translate(262+i*38,470+(i%2)*26);x.rotate(i);x.fillStyle='#c5d0da';x.fillRect(-9,-7,18,14);x.restore()}x.restore();
+ hero(118,446,.7,g,'shock',1);T('?',606,412,190,RE,{s:1+.06*Math.sin(t*9)});
+ bolt(AX,FE);bolt(BX,SS);lab(AX,'A','鐵的',IN,1+.03*Math.sin(t*8));lab(BX,'B','不鏽鋼',Y,1+.03*Math.sin(t*8+2));cap(t,[[-1,'兩顆都冰到零下'],[1.4,'猜哪顆會碎',GO]],1150)};
+const s1=(t,g)=>{bg(g);const k=Math.max(1,3-Math.floor(t/.66));T(String(k),W/2,196,215,RE,{s:mix(1.35,1,eo((t%.66)/.25))});
+ bolt(AX,FE);bolt(BX,SS);const a=t<1.7?-.5-.5*eo(t/1.2):mix(-1,.12,ei((t-1.7)/.3));for(const X of[AX,BX])hammer(X+118,560,a+.9);
+ hero(W/2,392,.6,g,'think',Math.sin(t*9));lab(AX,'A','鐵的',IN);lab(BX,'B','不鏽鋼',Y);cap(t,[[0,'一樣的力，敲下去…']],1150);src('動畫示意')};
+const s2=(t,g)=>{bg(g);T('A 碎了！',W/2,142,150,RE,{s:bk(t/.2),r:-.04});if(t>.7)T('鐵的那顆',W/2,274,88,Y,{s:bk((t-.7)/.2)});
+ bolt(AX,FE,{brk:Math.max(.001,t)});bolt(BX,SS,{ice:t<.15?1:0,bend:.05*Math.sin(t*30)*Math.exp(-t*4)});spark(AX,650,t,46,820,['#fff',ICE,Y]);hero(W/2,452,.76,g,'shock',-1);
+ lab(AX,'A','碎了',RE);lab(BX,'B','還好好的',IN);cap(t,[[.1,'太冷，鐵會變脆'],[1.6,'不鏽鋼*不太怕冷',GO],[3.1,'真的發生過…']],1150);src('動畫示意・*指 304 這類，一般鐵多冷會脆要看材質');flash(t)};
+// 第二個答案：鐵達尼號的鉚釘
+const s3=(t,g)=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#1a1030');b.addColorStop(1,'#0a2a4a');x.fillStyle=b;x.fillRect(0,0,W,H);T('鐵達尼號',W/2,100,112,Y,{s:bk(t/.18)});T('鉚釘也冷到斷頭',W/2,222,88,'#fff',{s:bk((t-.12)/.18)});
+ RR(40,296,640,440,30,'#0c1c38',ICE,9);x.save();x.beginPath();x.roundRect(45,301,630,430,26);x.clip();x.fillStyle='#14507e';x.fillRect(40,610,640,140);
+ x.save();x.translate(-t*10,0);x.beginPath();x.moveTo(90,520);x.lineTo(500,520);x.lineTo(462,650);x.lineTo(128,650);x.closePath();x.fillStyle='#20242e';x.fill();x.lineWidth=7;x.strokeStyle='#05090c';x.stroke();x.fillStyle='#b8402c';x.fillRect(124,628,342,20);RR(150,474,290,46,6,'#f2efe4','#05090c',6);for(let i=0;i<4;i++){RR(176+i*64,398,34,78,4,'#e2a23b','#05090c',6);x.fillStyle='#111';x.fillRect(179+i*64,400,28,18)}for(let i=0;i<11;i++){x.beginPath();x.arc(140+i*32,560,6,0,7);x.fillStyle='#ffe9a8';x.fill()}x.restore();
+ x.beginPath();x.moveTo(500,660);x.lineTo(540,470);x.lineTo(590,390);x.lineTo(640,480);x.lineTo(690,660);x.closePath();x.fillStyle='#e6f8ff';x.fill();x.lineWidth=7;x.strokeStyle='#05090c';x.stroke();x.beginPath();x.moveTo(590,390);x.lineTo(575,520);x.lineTo(610,660);x.lineTo(690,660);x.lineTo(640,480);x.fillStyle='#a8dcf2';x.fill();
+ for(let i=0;i<7;i++){const u=(t*1.1+i*.13)%1;x.save();x.translate(470-u*(60+i*16),600-u*120+u*u*170);x.rotate(u*8);x.beginPath();x.arc(0,0,15,Math.PI,0);x.closePath();x.fillStyle='#ffb14a';x.fill();x.lineWidth=5;x.strokeStyle='#05090c';x.stroke();x.restore()}x.fillStyle='rgba(28,106,168,.75)';x.fillRect(40,656,640,90);x.restore();
+ T('鐵裡的雜質約 3 倍，又泡冰水',W/2,806,52,'#fff',{s:bk((t-.45)/.2)});T('釘頭斷，海水灌進來',W/2,892,68,ICE,{s:bk((t-.65)/.2)});
+ hero(118,1066,.7,g,'shock',1);RR(218,996,466,92,46,GO,'#000',7);T('點頭像，首頁有連結',451,1044,44,'#16200f',{st:0});T('海外在買的螺絲單，也在首頁',451,1126,33,'#fff',{st:0});T('示意圖・美國 NIST 研究推斷，Foecke 1998',W/2,1232,27,'#d8ecf7',{st:0});flash(t,.1)};
+SC=[[0,s0],[3.2,s1],[5.2,s2],[9.8,s3]];window.LEN=12.4;window.HITS=[[5.2,1],[6.8,.35],[9.8,.75]];window.STOP=9.5;
+</script>
