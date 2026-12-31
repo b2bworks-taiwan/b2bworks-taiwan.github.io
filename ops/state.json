@@ -535,7 +535,7 @@
    "order": null,
    "sec": 12.4,
    "publish": "排程 2027-01-01 22:30",
-   "music": "Jazz In Paris",
+   "music": "Local Elevator",
    "tags": 6,
    "lang": "中文（台灣）",
    "file": "ops/boltradar_stuck_screw_0101.mp4",
@@ -558,7 +558,7 @@
     "https://www.bobvila.com/articles/how-to-remove-a-broken-bolt/"
    ],
    "note": "照檢討只換題目：螺絲斷在裡面怎麼拿出來",
-   "music_check": "未檢查（處理中）"
+   "music_check": "Jazz In Paris 前約 1.2 秒沒聲音，換成 Local Elevator；換完的波形未檢查（處理中）"
   }
  ],
  "next_line": "這顆螺絲",
@@ -1102,7 +1102,7 @@
   },
   {
    "d": "2026-12-31",
-   "t": "Jazz In Paris"
+   "t": "Local Elevator"
   }
  ],
  "queue": [
