@@ -852,8 +852,8 @@
     "ISO 724 第 5 節 D1 公式"
    ],
    "own": "M3–M16 鑽頭上限與理論可偏距離對照、可以按的試算",
-   "indexnow": null,
-   "gsc_index": null
+   "indexnow": "2027-01-02 已送（文章、文章目錄、首頁）",
+   "gsc_index": "還沒要求（配額先給其他站）"
   }
  ],
  "seo_edits": [],
@@ -1207,20 +1207,55 @@
   },
   {
    "d": "2027-01-02",
-   "at": "10:12",
+   "at": "10:14",
    "site": {
     "2027-01-01": 2
    },
    "site_note": "1/1 整天，取自每日檢討 09:15 讀的共用計數",
    "gsc": null,
    "gsc_note": "這趟沒讀；每日檢討 09:35：3 篇文章 28 天曝光 8、點擊 0",
-   "yt_total": 12418,
-   "yt_note": "每日檢討 09:35 讀的累計，11 支；這趟自己讀 YouTube 失敗",
+   "yt_total": 12445,
+   "yt_note": "Studio 內容清單 10:14，11 支公開；1/2、1/3 兩支是已排定，限制欄都是「—」",
    "subs": 1,
-   "comments": null,
+   "comments": 0,
    "line_claims": 0,
    "line_chat": null,
-   "line_note": "試算表沒有新工廠；聊天室跳到登入頁，未檢查"
+   "line_note": "試算表沒有新工廠；聊天室跳到登入頁，未檢查",
+   "yt": {
+    "ZUyeFDbSe3U": {
+     "views": 1192
+    },
+    "YCUb__osGwk": {
+     "views": 1347
+    },
+    "TpfSfAN4QbY": {
+     "views": 1103
+    },
+    "zL_V-Uo6Q4M": {
+     "views": 12
+    },
+    "kjb1EQvB750": {
+     "views": 1824
+    },
+    "0RfUWP0ZgWM": {
+     "views": 3501
+    },
+    "GFqB2JVyC2M": {
+     "views": 218
+    },
+    "5vUr4ypMfyw": {
+     "views": 1730
+    },
+    "VvTvjKaZma8": {
+     "views": 117
+    },
+    "6FxtgePnZbY": {
+     "views": 1391
+    },
+    "-TY9Ooe2n2Y": {
+     "views": 10
+    }
+   }
   }
  ],
  "music_used": [
