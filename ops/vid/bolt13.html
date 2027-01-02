@@ -1,0 +1,37 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="lib.js"></script><script src="hero.js"></script><script>
+// 螺帽鏽死：A 火烤螺絲／B 火烤螺帽，哪邊轉得開。第二個答案：洞受熱是變大
+const Y='#ffd84d',K='#05090c',AX=182,BX=538,PY=850,RUST=[186,98,46];
+const bg=g=>{const b=x.createLinearGradient(0,0,0,930);b.addColorStop(0,'#1877c9');b.addColorStop(.6,'#5cc0ee');b.addColorStop(1,'#c9f0ff');x.fillStyle=b;x.fillRect(0,0,W,H);
+ // 海邊碼頭：雲、海浪、木棧板
+ x.fillStyle='rgba(255,255,255,.55)';for(const[a,y,s]of[[90,300,1],[430,270,.8],[640,520,1.1]]){const X=((a+g*14)%860)-70;for(const[d,e,r]of[[0,0,46],[48,-16,56],[100,0,44]]){x.beginPath();x.arc(X+d*s,y+e*s,r*s,0,7);x.fill()}}
+ x.fillStyle='#0f5f9e';x.beginPath();x.moveTo(0,930);for(let i=0;i<=720;i+=20)x.lineTo(i,760+Math.sin(i*.03+g*2.4)*9);x.lineTo(720,930);x.fill();
+ x.fillStyle='#3b2413';x.fillRect(0,930,W,H-930);x.fillStyle='#8a5a30';x.fillRect(0,930,W,9);x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=5;for(let y=1000;y<H;y+=78){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}};
+const specks=(X,w,y0,h,k)=>{for(let i=0;i<14;i++){x.beginPath();x.ellipse(X-w+rnd(i+k)*2*w,y0+rnd(i+k+30)*h,4+rnd(i+5)*8,3+rnd(i+9)*6,0,0,7);x.fillStyle=i%3?'rgba(94,34,7,.75)':'rgba(240,150,60,.8)';x.fill()}};
+const mixc=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)|0),HOT=[255,86,20];
+// 整組：up 螺帽上升、rot 轉、hn 螺帽熱、hb 螺絲熱
+const set=(X,o={})=>{const up=o.up||0;rod(X,PY-250,37,254,0,24);x.save();x.globalAlpha=.42;x.fillStyle='#a34a14';x.fillRect(X-37,PY-250,74,250);x.restore();if(o.hb){x.save();x.globalAlpha=o.hb*.8;const q=x.createLinearGradient(0,PY-250,0,PY);q.addColorStop(0,'#ff3b0a');q.addColorStop(1,'rgba(255,90,20,.25)');x.fillStyle=q;x.fillRect(X-37,PY-250,74,250);x.restore()}
+ RR(X-150,PY,300,62,8,'#7b6a5e',K,7);x.fillStyle='rgba(255,255,255,.3)';x.fillRect(X-142,PY+8,284,7);
+ const s=1+(o.hn||0)*.07;x.save();x.translate(X,PY-up-35);x.scale(s,s);hexS(0,-37,86,74,o.rot||0,mixc(RUST,HOT,o.hn||0));if(!(o.rot))specks(0,74,-30,60,3);x.restore()};
+// 噴槍火：d=1 從左往右
+const torch=(X,y,d,g,p=1)=>{x.save();x.translate(X,y);x.scale(d,1);for(const[c,l,w]of[['#ff5a1f',118,34],['#ffb52e',92,24],['#fff3b0',58,13]]){const L=l*p*(1+.1*Math.sin(g*47+l));x.beginPath();x.moveTo(0,-w*.6);x.quadraticCurveTo(L*.55,-w*1.2,L,Math.sin(g*33)*5);x.quadraticCurveTo(L*.55,w*1.2,0,w*.6);x.closePath();x.fillStyle=c;x.fill()}RR(-44,-15,48,30,7,'#c9d3dc',K,7);RR(-96,-30,58,60,12,'#2f6bff',K,7);x.restore()};
+const lab=(X,l,a,col,sc=1)=>{T(l,X,994,104,col,{s:sc});RR(X-156,1042,312,62,30,'#000',col,4);T(a,X,1074,42,'#fff',{st:0,max:280})};
+const src=s=>T(s,W/2,1236,25,'#fff',{st:5});
+const fire=(g,p)=>{torch(AX-92,PY-205,1,g,p*.62);torch(BX-148,PY-36,1,g,p*.62)};
+const s0=(t,g)=>{bg(g);T('螺帽鏽死轉不動',W/2,104,92,IN);T('用火烤，烤錯更緊？',W/2,214,80,Y,{s:1+.02*Math.sin(t*18)});
+ hero(W/2,400,.84,g,'shock',1);T('?',612,392,180,RE,{s:1+.06*Math.sin(t*9),sc:'#fff'});T('?',108,392,180,RE,{s:1+.06*Math.sin(t*9+2),sc:'#fff'});
+ set(AX);set(BX);fire(g,1);lab(AX,'A','火烤螺絲',IN,1+.03*Math.sin(t*8));lab(BX,'B','火烤螺帽',Y,1+.03*Math.sin(t*8+2));cap(t,[[-1,'哪邊轉得開？'],[1.4,'猜 A 還是 B',GO]],1166)};
+const s1=(t,g)=>{bg(g);const k=Math.max(1,3-Math.floor(t/.66));T(String(k),W/2,150,200,RE,{s:mix(1.35,1,eo((t%.66)/.25)),sc:'#fff'});hero(W/2,404,.76,g,'think',Math.sin(t*9));
+ const u=cl(t/2);set(AX,{hb:u});set(BX,{hn:u});fire(g,1.15);lab(AX,'A','火烤螺絲',IN);lab(BX,'B','火烤螺帽',Y);cap(t,[[0,'越來越燙…']],1166);src('動畫示意')};
+const s2=(t,g)=>{bg(g);T('B 轉開了！',W/2,112,138,GR,{s:bk(t/.2),r:-.03});if(t>.7)T('螺帽受熱，撐開一點點',W/2,228,70,Y,{s:bk((t-.7)/.2)});
+ const u=eo((t-.2)/2.4);x.save();x.translate(Math.sin(t*60)*(t<1.6?2.5:0),0);set(AX,{hb:1});x.restore();set(BX,{hn:1-.35*cl(t/4),up:u*120,rot:.01+u*7});spark(BX,PY-50,t,34,620,[Y,'#fff','#ff8a2a']);
+ hero(W/2,410,.68,g,'shock',1);lab(AX,'A','螺絲變粗，更緊',RE);lab(BX,'B','鬆開就轉得動',GR);cap(t,[[.1,'鐵一燙就會變大'],[1.7,'只要螺帽先變大',GO],[3.2,'那中間的洞呢？']],1166);src('動畫示意・資料：Hagerty・要戴手套、離開易燃物');flash(t)};
+// 第二個答案：洞也變大（球與環實驗）
+const s3=(t,g)=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#4a1040');b.addColorStop(1,'#1a0620');x.fillStyle=b;x.fillRect(0,0,W,H);T('洞不會被擠小',W/2,98,92,'#fff',{s:bk(t/.18)});T('洞也跟著變大！',W/2,210,98,Y,{s:bk((t-.12)/.18)});
+ const ring=(X,r,hot,o)=>{const cy=620,R=142+hot*12;x.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6;x[k?'lineTo':'moveTo'](X+Math.cos(a)*R,cy+Math.sin(a)*R)}x.closePath();x.moveTo(X+r,cy);x.arc(X,cy,r,Math.PI*2,0,true);x.fillStyle=`rgb(${mixc([176,190,204],HOT,hot)})`;x.fill('evenodd');x.lineWidth=8;x.strokeStyle=K;x.stroke()};
+ const h=eo((t-.1)/.9);ring(AX,62,0);ring(BX,62+h*22,h);
+ x.save();x.setLineDash([12,10]);x.beginPath();x.arc(BX,620,62,0,7);x.lineWidth=7;x.strokeStyle='#fff';x.stroke();x.restore();
+ for(let i=0;i<8;i++){const a=i*Math.PI/4+.39,r=100+((g*1.4)%1)*26;x.save();x.translate(BX+Math.cos(a)*r,620+Math.sin(a)*r);x.rotate(a);x.beginPath();x.moveTo(-10,-11);x.lineTo(9,0);x.lineTo(-10,11);x.closePath();x.fillStyle='#fff';x.fill();x.restore()}
+ hero(W/2,392,.6,g,'shock',1);T('冷的',AX,820,66,'#dfe8f0');T('烤熱的',BX,820,66,'#ff9a4a');T('整個一起放大，洞也一樣',W/2,912,54,'#fff');
+ RR(60,972,600,92,46,GO,'#000',7);T('點頭像，首頁有連結',W/2,1020,52,'#16200f',{st:0});T('海外在買的螺絲單，也在首頁',W/2,1104,38,'#fff',{st:0});T('噴過除鏽油要先擦乾淨，會著火！',W/2,1172,38,'#ffb0a0',{st:0});T('示意圖，放大很多倍・資料：OpenStax 物理、馬里蘭大學',W/2,1238,25,'#ecd3ea',{st:0});flash(t,.1)};
+SC=[[0,s0],[3.2,s1],[5.2,s2],[9.8,s3]];window.LEN=12.5;window.HITS=[[5.2,1],[6.9,.35],[9.8,.75]];window.STOP=9.5;
+</script>
