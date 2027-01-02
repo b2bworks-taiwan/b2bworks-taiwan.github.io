@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas><script src="lib.js"></script><script src="hero.js"></script><script>
+// 一直震：A 加彈簧墊圈／B 只有螺帽，哪顆先鬆。第二個答案：雙螺帽薄的要放下面
+const Y='#ffd84d',K='#05090c',AX=182,BX=538,PY=800;
+const bg=g=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#063b3a');b.addColorStop(.55,'#0f7a6c');b.addColorStop(1,'#04211f');x.fillStyle=b;x.fillRect(0,0,W,H);
+ // 機器房：大齒輪在後面轉
+ x.save();x.translate(360,520);x.rotate(g*.5);x.beginPath();for(let i=0;i<48;i++){const a=i*Math.PI/24,r=(i>>1)%2?330:390;x[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.moveTo(190,0);x.arc(0,0,190,0,7,true);x.fillStyle='rgba(0,0,0,.16)';x.fill();x.restore();
+ x.fillStyle='#062a28';x.fillRect(0,930,W,H-930);x.fillStyle='#3fe0c0';x.fillRect(0,930,W,8)};
+const wob=(g,a)=>Math.sin(g*62)*a;
+// 鐵板兩片，上片左右震
+const plates=(X,sh)=>{RR(X-150,PY+52,300,54,8,'#5d7486',K,7);RR(X-150+sh,PY,300,54,8,'#a9bccb',K,7);x.fillStyle='rgba(255,255,255,.4)';x.fillRect(X-142+sh,PY+8,284,7)};
+// 螺帽：底 y、厚 h、轉角 r
+const nut=(X,y,h,r,c=[255,196,92])=>{hexS(X,y-h,84,h,r,c);};
+// 彈簧墊圈：壓扁 f=1；開口看得到
+const spw=(X,y,f,r=0)=>{const h=24,lift=(1-f)*22;x.save();x.translate(X,y);x.beginPath();x.moveTo(-74,-h);x.lineTo(74,-h-lift);x.lineTo(74,-lift);x.lineTo(-74,0);x.closePath();x.fillStyle='#ff7a4d';x.fill();x.lineWidth=6;x.strokeStyle=K;x.stroke();x.beginPath();x.moveTo(14,-h-lift*.6);x.lineTo(-6,-lift*.4);x.lineWidth=10;x.stroke();x.restore()};
+// 整組：up=螺帽退上去多少
+const set=(X,g,o={})=>{const sh=wob(g,o.v??5),up=o.up||0;rod(X,PY-232,37,236,0,24);plates(X,sh);let y=PY;if(o.w){spw(X+sh*.4,y-(up?Math.min(up*.35,26):0),o.f??1);y-=24}nut(X+sh*.4,y-up,66,(o.rot||0));};
+const lab=(X,l,a,col,sc=1)=>{T(l,X,994,104,col,{s:sc});RR(X-156,1042,312,62,30,'#000',col,4);T(a,X,1074,42,'#fff',{st:0,max:280})};
+const src=s=>T(s,W/2,1236,25,'#fff',{st:5});
+const arrows=(X,g)=>{x.lineCap='round';x.lineJoin='round';for(const d of[-1,1]){const q=Math.sin(g*20)*6;x.beginPath();x.moveTo(X+d*(92+q),PY-34);x.lineTo(X+d*(138+q),PY-34);x.moveTo(X+d*(120+q),PY-52);x.lineTo(X+d*(138+q),PY-34);x.lineTo(X+d*(120+q),PY-16);x.lineWidth=18;x.strokeStyle=K;x.stroke();x.lineWidth=9;x.strokeStyle=RE;x.stroke()}};
+const s0=(t,g)=>{bg(g);T('加了防鬆墊圈',W/2,104,98,IN);T('機器一震，還是鬆？',W/2,214,78,Y,{s:1+.02*Math.sin(t*18)});
+ // 中間放大的彈簧墊圈
+ RR(250,300,220,190,28,'#04211f',Y,8);x.save();x.translate(360+wob(g,3),420);x.scale(1.05,1.05);spw(0,10,.1);x.restore();T('彈簧墊圈',360,340,42,'#fff',{max:190});
+ hero(122,430,.74,g,'shock',1);T('?',604,400,190,RE,{s:1+.06*Math.sin(t*9)});
+ set(AX,g,{w:1,v:6});set(BX,g,{v:6});arrows(AX,g);arrows(BX,g);lab(AX,'A','加彈簧墊圈',IN,1+.03*Math.sin(t*8));lab(BX,'B','什麼都沒加',Y,1+.03*Math.sin(t*8+2));cap(t,[[-1,'哪顆先鬆？'],[1.4,'猜 A 還是 B',GO]],1166)};
+const s1=(t,g)=>{bg(g);const k=Math.max(1,3-Math.floor(t/.66));T(String(k),W/2,150,200,RE,{s:mix(1.35,1,eo((t%.66)/.25))});hero(W/2,410,.72,g,'think',Math.sin(t*9));
+ const u=ei(t/2)*26;set(AX,g,{w:1,v:9,up:u,rot:t*.5});set(BX,g,{v:9,up:u,rot:t*.5});arrows(AX,g);arrows(BX,g);lab(AX,'A','加彈簧墊圈',IN);lab(BX,'B','什麼都沒加',Y);cap(t,[[0,'一直左右震…']],1166);src('動畫示意')};
+const s2=(t,g)=>{bg(g);T('A 先鬆！',W/2,112,146,RE,{s:bk(t/.2),r:-.03});if(t>.7)T('加了反而鬆更快',W/2,232,80,Y,{s:bk((t-.7)/.2)});
+ const a=eo(t/1.6)*118,b=mix(26,52,cl(t/3));set(AX,g,{w:1,v:7,up:a,rot:1+t*5*(1-cl(t/3)*.5),f:mix(1,.2,cl(t/.8))});set(BX,g,{v:7,up:b,rot:1+t*1.2});spark(AX,PY-120,t,34,640,[Y,'#fff',RE]);
+ hero(W/2,420,.66,g,'shock',-1);lab(AX,'A','先鬆掉',RE);lab(BX,'B','也會鬆，慢一點',Y);cap(t,[[.1,'墊圈一鎖緊就壓扁'],[1.7,'扁了就跟沒加一樣',GO],[3.3,'那要怎麼鎖？']],1166);src('動畫示意・Bolt Science 震動測試（很多情況會更快）');flash(t)};
+// 第二個答案：兩顆螺帽，薄的放下面
+const s3=(t,g)=>{const b=x.createLinearGradient(0,0,0,H);b.addColorStop(0,'#1b2a86');b.addColorStop(1,'#0b0f33');x.fillStyle=b;x.fillRect(0,0,W,H);T('改鎖兩顆螺帽',W/2,98,82,'#fff',{s:bk(t/.18)});T('但薄的要放下面！',W/2,208,90,Y,{s:bk((t-.12)/.18)});
+ const q=eo((t-.1)/.35);const st=(X,thin,sh,up)=>{rod(X,PY-300,37,304,0,24);plates(X,sh);const c1=[120,230,160],c2=[255,196,92];if(thin){nut(X,PY,40,.3,c1);nut(X,PY-42-(1-q)*120,70,.3,c2)}else{nut(X,PY-up,70,.3+t*2,c2);nut(X,PY-72-up,40,.3+t*2,c1)}};
+ x.save();x.translate(0,-70);st(AX,false,wob(g,6),20+eo(t/1.5)*70);st(BX,true,wob(g,6),0);
+ x.lineCap='round';x.beginPath();x.moveTo(BX+150,PY-22);x.lineTo(BX+98,PY-22);x.moveTo(BX+116,PY-40);x.lineTo(BX+98,PY-22);x.lineTo(BX+116,PY-4);x.lineWidth=20;x.strokeStyle=K;x.stroke();x.lineWidth=10;x.strokeStyle=GR;x.stroke();T('薄',BX+118,PY-74,64,GR);x.restore();
+ T('薄的在上面',AX,876,50,'#fff',{max:300});T('一起鬆掉',AX,938,62,RE,{max:300});T('薄的在下面',BX,876,50,'#fff',{max:300});T('幾乎不鬆',BX,938,62,GR,{max:300});
+ hero(W/2,400,.66,g,'shock',1);
+ RR(60,1000,600,92,46,GO,'#000',7);T('點頭像，首頁有連結',W/2,1048,52,'#16200f',{st:0});T('海外在買的螺絲單，也在首頁',W/2,1134,38,'#fff',{st:0});T('示意圖・資料：Bolt Science、ISO 898-2・很長的螺栓例外',W/2,1236,25,'#d3daf8',{st:0});flash(t,.1)};
+SC=[[0,s0],[3.2,s1],[5.2,s2],[10,s3]];window.LEN=12.7;window.HITS=[[5.2,1],[6.9,.35],[10,.75]];window.STOP=9.7;
+</script>
